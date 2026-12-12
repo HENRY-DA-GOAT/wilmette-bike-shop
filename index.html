@@ -127,10 +127,10 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
-          <span>605 Green Bay Rd • <strong class="text-white">Rear Parking Lot off Wilmette Ave</strong></span>
+          <span id="editable-parking-banner">605 Green Bay Rd • <strong class="text-white">Rear Parking Lot off Wilmette Ave</strong></span>
         </span>
         <div class="flex items-center gap-3">
-          <a href="#team-portal" class="text-amber-400 hover:underline font-semibold">20-Team Stores</a>
+          <a href="#team-portal" class="text-amber-400 hover:underline font-semibold">Team Stores</a>
           <span id="chicago-clock" class="hidden sm:inline text-cream-200/80 font-mono">Wilmette, IL (CT)</span>
         </div>
       </div>
@@ -148,7 +148,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight truncate text-white group-hover:text-amber-500 transition-colors">
+          <div id="editable-brand-title" class="font-bold text-sm sm:text-base tracking-tight leading-tight truncate text-white group-hover:text-amber-500 transition-colors">
             Wilmette Bicycle &amp; Sport Shop
           </div>
           <div class="flex items-center gap-2 mt-0.5">
@@ -173,16 +173,15 @@
           <span>Directions</span>
         </a>
 
-        <a href="tel:+18472511404"
+        <a id="header-call-link" href="tel:+18472511404"
            class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-black/25 transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
-          <span class="hidden lg:inline">Call (847) 251-1404</span>
+          <span id="header-call-label" class="hidden lg:inline">Call (847) 251-1404</span>
           <span class="lg:hidden">Call</span>
         </a>
 
-        <!-- Shopping Bag Button -->
         <button type="button" onclick="openCartDrawer()" aria-label="Open Shopping Bag"
                 class="relative inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-navy-900 font-bold text-xs sm:text-sm shadow-md transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -209,14 +208,14 @@
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
-              <span>Steps Off The Green Bay Trail • Wilmette, IL</span>
+              <span id="editable-hero-kicker">Steps Off The Green Bay Trail • Wilmette, IL</span>
             </div>
 
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.12] text-white">
+            <h1 id="editable-hero-headline" class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.12] text-white">
               The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-cream-200/90 max-w-2xl leading-relaxed">
+            <p id="editable-hero-subcopy" class="text-base sm:text-lg text-cream-200/90 max-w-2xl leading-relaxed">
               Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting—no appointment required.
             </p>
 
@@ -248,23 +247,19 @@
                 </svg>
               </a>
               <a href="#team-portal" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-semibold text-sm sm:text-base border border-white/15 transition">
-                <span>Browse 20-Team Stores</span>
+                <span>Browse Team Stores</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Sleek 9:16 / 16:9 "Shop Reel Showcase" Placeholder Ready for 4K Video Drop-In -->
+          <!-- Right Column: Shop Reel Showcase (Supports Live MP4/WebM or YouTube Embed Added in Dev Build!) -->
           <div class="lg:col-span-5 flex justify-center">
             <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-full rounded-2xl bg-navy-800 p-2.5 border border-white/15 shadow-2xl">
               <div id="shop-reel-frame" class="relative aspect-[9/14] sm:aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-forest-800/60 border border-amber-500/30 flex flex-col justify-between p-5">
-                <!--
-                  DROP-IN 4K SHOP VIDEO READY:
-                  Replace this placeholder overlay with:
-                  <video autoplay muted loop playsinline poster="poster.jpg" class="absolute inset-0 w-full h-full object-cover">
-                    <source src="wilmette-shop-reel-4k.mp4" type="video/mp4" />
-                  </video>
-                -->
-                <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 400 500" fill="none">
+                <!-- Dynamic Video Container (Populated when user adds a video URL in Dev Build) -->
+                <div id="hero-video-layer" class="hidden absolute inset-0 z-0 bg-black"></div>
+
+                <svg id="hero-placeholder-svg" class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 400 500" fill="none">
                   <circle cx="200" cy="250" r="150" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 6" />
                   <circle cx="200" cy="250" r="105" stroke="#FAF9F6" stroke-width="1" />
                   <line x1="0" y1="250" x2="400" y2="250" stroke="#FAF9F6" stroke-width="0.75" />
@@ -272,22 +267,22 @@
                 </svg>
 
                 <div class="relative z-10 flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-[11px] font-bold tracking-wider uppercase text-white border border-white/15">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[11px] font-bold tracking-wider uppercase text-white border border-white/15">
                     <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
-                    Shop Reel Showcase
+                    <span id="hero-reel-badge-text">Shop Reel Showcase</span>
                   </span>
-                  <span class="text-[11px] font-mono text-amber-500 bg-black/40 px-2 py-0.5 rounded border border-amber-500/30">9:16 / 4K READY</span>
+                  <span id="hero-reel-mode-tag" class="text-[11px] font-mono text-amber-400 bg-black/55 px-2 py-0.5 rounded border border-amber-500/30">9:16 / 4K READY</span>
                 </div>
 
-                <div class="relative z-10 my-auto text-center space-y-3 py-6">
+                <div id="hero-placeholder-center" class="relative z-10 my-auto text-center space-y-3 py-6">
                   <div class="w-20 h-20 mx-auto rounded-full bg-navy-900/90 border-2 border-amber-500 flex flex-col items-center justify-center shadow-xl">
                     <span class="text-[10px] font-bold tracking-widest text-amber-500 uppercase">Est.</span>
                     <span class="font-serif text-xl font-bold text-white leading-none">1932</span>
                     <span class="text-[9px] tracking-wider text-cream-200 uppercase mt-0.5">Wilmette</span>
                   </div>
                   <div class="space-y-1">
-                    <p class="font-serif text-lg font-bold text-white">Inside 605 Green Bay Rd</p>
-                    <p class="text-xs text-cream-200/85 max-w-[240px] mx-auto leading-relaxed">
+                    <p id="editable-reel-title" class="font-serif text-lg font-bold text-white drop-shadow">Inside 605 Green Bay Rd</p>
+                    <p id="editable-reel-caption" class="text-xs text-cream-200/90 max-w-[240px] mx-auto leading-relaxed drop-shadow">
                       Walk-in repair stands, custom skate sharpening, and leather glove lacing benches.
                     </p>
                   </div>
@@ -298,12 +293,12 @@
                     </svg>
                     <span id="reel-btn-label">Preview Bench Highlights</span>
                   </button>
-                  <div id="reel-highlight-ticker" class="hidden text-[11px] text-amber-400 font-medium bg-black/50 rounded-lg px-3 py-2 border border-amber-500/30">
+                  <div id="reel-highlight-ticker" class="hidden text-[11px] text-amber-400 font-medium bg-black/65 rounded-lg px-3 py-2 border border-amber-500/30">
                     Bench #1: Same-day flat &amp; tune-up bay • Bench #2: Custom skate hollow &amp; radius station • Bench #3: Rawlings &amp; Wilson rawhide lacing
                   </div>
                 </div>
 
-                <div class="relative z-10 bg-black/55 backdrop-blur-sm rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
+                <div class="relative z-10 bg-black/65 backdrop-blur-sm rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs">
                   <div>
                     <div class="font-bold text-white">Walk-Ins Welcome Daily</div>
                     <div class="text-cream-200/80 text-[11px]">Rear lot entrance off Wilmette Ave</div>
@@ -320,112 +315,31 @@
       </div>
     </section>
 
-    <!-- FEATURED SHOP GEAR STRIP (COMMERCE BAG INTEGRATION) -->
+    <!-- FEATURED SHOP GEAR STRIP (DYNAMICALLY RENDERED & DEV-EDITABLE) -->
     <section id="featured-gear" class="bg-cream-100 border-b border-cream-200 py-7">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-navy-900 text-amber-400 text-[11px] font-bold uppercase tracking-wider">Featured Shop Gear</span>
-            <h2 class="font-serif text-lg sm:text-xl font-bold text-navy-900">Ready-to-Grab Sideline &amp; Court Staples</h2>
+            <h2 id="editable-featured-heading" class="font-serif text-lg sm:text-xl font-bold text-navy-900">Ready-to-Grab Sideline &amp; Court Staples</h2>
           </div>
           <button type="button" onclick="openCartDrawer()" class="text-xs sm:text-sm font-bold text-forest-700 hover:underline self-start sm:self-auto">
             View Shopping Bag &amp; Tax Estimate →
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Featured Item 1: Coach's Rope Style Cap -->
-          <div class="bg-white rounded-xl p-4 border border-cream-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">Sideline Cap</span>
-                <span class="font-bold text-sm text-navy-900">$30.00</span>
-              </div>
-              <h3 class="font-bold text-sm text-navy-900">Coach’s Rope Style Cap</h3>
-              <p class="text-xs text-navy-700 mt-1">Classic braided rope bill with structured crown and North Shore athletic heritage styling.</p>
-            </div>
-            <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-navy-700">One Size</span>
-              <button type="button" onclick="addToBag({ id: 'feat-rope-cap', team: 'Shop Classics', item: \"Coach's Rope Style Cap\", size: 'OSFA', price: 30.00 })"
-                      class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
-                + Add to Bag
-              </button>
-            </div>
-          </div>
-
-          <!-- Featured Item 2: Crusaders Shooting Shirt -->
-          <div class="bg-white rounded-xl p-4 border border-cream-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Crusaders Basketball</span>
-                <span class="font-bold text-sm text-navy-900">$26.00</span>
-              </div>
-              <h3 class="font-bold text-sm text-navy-900">Crusaders Shooting Shirt</h3>
-              <p class="text-xs text-navy-700 mt-1">Lightweight moisture-wicking warm-up top built for pre-game shootarounds and practices.</p>
-            </div>
-            <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
-              <select id="feat-crusaders-size" aria-label="Crusaders Shooting Shirt size" class="text-xs font-semibold bg-cream-50 border border-cream-200 rounded-lg px-2 py-1 text-navy-900">
-                <option value="YM">YM</option>
-                <option value="YL">YL</option>
-                <option value="AS" selected>AS</option>
-                <option value="AM">AM</option>
-                <option value="AL">AL</option>
-                <option value="AXL">AXL</option>
-              </select>
-              <button type="button" onclick="addToBag({ id: 'feat-crusaders-shirt', team: 'Crusaders Basketball', item: 'Crusaders Shooting Shirt', size: document.getElementById('feat-crusaders-size').value, price: 26.00 })"
-                      class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
-                + Add to Bag
-              </button>
-            </div>
-          </div>
-
-          <!-- Featured Item 3: Wilmette Green Bay Trail Tube & Patch Kit -->
-          <div class="bg-white rounded-xl p-4 border border-cream-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">Bike Bench Essential</span>
-                <span class="font-bold text-sm text-navy-900">$14.00</span>
-              </div>
-              <h3 class="font-bold text-sm text-navy-900">Trail Saddle Tube &amp; Lever Kit</h3>
-              <p class="text-xs text-navy-700 mt-1">Reliable inner tube plus tire levers for quick Green Bay Trail roadside peace of mind.</p>
-            </div>
-            <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-navy-700">700c / 26"–29"</span>
-              <button type="button" onclick="addToBag({ id: 'feat-trail-kit', team: 'Bike Department', item: 'Trail Saddle Tube & Lever Kit', size: 'Standard', price: 14.00 })"
-                      class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
-                + Add to Bag
-              </button>
-            </div>
-          </div>
-
-          <!-- Featured Item 4: Hockey Skate Sharpening Punch Card -->
-          <div class="bg-white rounded-xl p-4 border border-cream-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-navy-700">30+ Yrs Skate Bench</span>
-                <span class="font-bold text-sm text-navy-900">$45.00</span>
-              </div>
-              <h3 class="font-bold text-sm text-navy-900">5-Sharpen Skate Punch Card</h3>
-              <p class="text-xs text-navy-700 mt-1">Multi-sharpening card for hockey, figure, or recreational skates with custom hollow notes.</p>
-            </div>
-            <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-navy-700">5 Punches</span>
-              <button type="button" onclick="addToBag({ id: 'feat-skate-card', team: 'Skate Department', item: '5-Sharpen Skate Punch Card', size: '5-Pack', price: 45.00 })"
-                      class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
-                + Add to Bag
-              </button>
-            </div>
-          </div>
+        <div id="featured-gear-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically by JS from featuredProducts array -->
         </div>
       </div>
     </section>
 
-    <!-- 3. FOUR CORE SPECIALTY SERVICE CARDS (WITH WORKING AUTO-SELECTING ARROWS) -->
+    <!-- 3. FOUR CORE SPECIALTY SERVICE CARDS -->
     <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-forest-700">Four Core Departments</span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mt-1">
+          <h2 id="editable-services-heading" class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mt-1">
             Expert Sales, Repairs &amp; Custom Craftsmanship
           </h2>
         </div>
@@ -724,20 +638,19 @@
       </div>
     </section>
 
-    <!-- 3. SEARCHABLE 20-TEAM OUTFITTER & SPIRIT WEAR PORTAL -->
+    <!-- SEARCHABLE TEAM OUTFITTER & SPIRIT WEAR PORTAL -->
     <section id="team-portal" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-forest-700">North Shore Spirit Wear &amp; Uniforms</span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mt-1">
-            20-Team Outfitter &amp; Spirit Wear Portal
+          <h2 id="editable-team-heading" class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mt-1">
+            Team Outfitter &amp; Spirit Wear Portal
           </h2>
           <p class="text-sm text-navy-700 mt-1 max-w-2xl">
-            Search Wilmette and North Shore teams, schools, and clubs—choose Youth (<code>YS–YL</code>) or Adult (<code>S–XXL</code>) sizing, add gear directly to your bag, or jump to the official team store.
+            Search Wilmette and North Shore teams, schools, and clubs—choose Youth (<code>YS–YL</code>) or Adult (<code>S–XXL</code>) sizing, add gear directly to your bag, or jump to each team’s store link.
           </p>
         </div>
 
-        <!-- Live Search Input -->
         <div class="w-full lg:w-80">
           <label for="team-search-input" class="sr-only">Search teams, schools, or sports</label>
           <div class="relative">
@@ -751,21 +664,14 @@
         </div>
       </div>
 
-      <!-- Sport Filter Pills -->
-      <div id="sport-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
-        <!-- Populated by JS -->
-      </div>
+      <div id="sport-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
 
-      <!-- Matching Team Count -->
       <div class="flex items-center justify-between text-xs font-semibold text-navy-700 mb-4">
-        <span id="team-results-count">Showing 20 North Shore Team Stores</span>
-        <span>All apparel priced in USD • Local Wilmette pickup or shipping</span>
+        <span id="team-results-count">Showing North Shore Team Stores</span>
+        <span>All apparel priced in USD • Local Wilmette pickup or custom checkout link</span>
       </div>
 
-      <!-- 20-Team Cards Grid -->
-      <div id="team-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="team-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- 5. INTERACTIVE KIDS' BIKE SIZE & TRADE-IN HELPER -->
@@ -931,7 +837,7 @@
     </section>
   </main>
 
-  <!-- CLEAN FOOTER -->
+  <!-- CLEAN FOOTER WITH DEV BUILD PASSWORD GATE -->
   <footer class="bg-navy-900 text-cream-200 border-t-4 border-forest-700">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
@@ -993,14 +899,21 @@
             <span>•</span>
             <a href="#service-gloves" class="hover:text-white">Glove Repair</a>
             <span>•</span>
-            <a href="#team-portal" class="hover:text-white">20-Team Stores</a>
+            <a href="#team-portal" class="hover:text-white">Team Stores</a>
           </div>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream-200/65">
         <p>© <span id="copyright-year">2026</span> Wilmette Bicycle &amp; Sport Shop. Serving Wilmette &amp; the North Shore Since 1932.</p>
-        <p>605 Green Bay Rd, Wilmette, IL 60091</p>
+        <div class="flex items-center gap-3">
+          <span>605 Green Bay Rd, Wilmette, IL 60091</span>
+          <span class="text-white/25">|</span>
+          <button type="button" onclick="openDevAuthModal()"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-amber-400 font-mono text-[11px] font-bold border border-amber-500/30 transition">
+            <span>⚙ Dev Build</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -1009,7 +922,6 @@
   <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden transition-opacity"></div>
   <aside id="cart-drawer" aria-label="Shopping Bag Drawer"
          class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-navy-900 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Drawer Header -->
     <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between border-b border-white/10">
       <div class="flex items-center gap-2.5">
         <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1026,7 +938,6 @@
       </button>
     </div>
 
-    <!-- Pickup / Fulfillment Toggle -->
     <div class="bg-cream-50 px-5 py-3 border-b border-cream-200">
       <div class="text-[11px] font-bold uppercase tracking-wider text-navy-700 mb-2">Fulfillment Preference</div>
       <div class="grid grid-cols-2 gap-2 text-xs font-bold">
@@ -1037,18 +948,14 @@
         </button>
         <button type="button" id="fulfillment-ship" onclick="setFulfillment('ship')"
                 class="px-3 py-2 rounded-lg bg-white text-navy-800 border border-cream-200 text-left hover:bg-cream-100">
-          <div>📦 Store Checkout</div>
-          <div class="text-[10px] font-normal text-navy-700">Finalize on wilmettebikeandsport.com</div>
+          <div>📦 Direct Checkout Link</div>
+          <div class="text-[10px] font-normal text-navy-700">Uses configured checkout URL</div>
         </button>
       </div>
     </div>
 
-    <!-- Cart Line Items -->
-    <div id="cart-items-list" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
-      <!-- Populated by JS -->
-    </div>
+    <div id="cart-items-list" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
 
-    <!-- Drawer Footer: Subtotal, Wilmette Tax (~10.25%), Total & Checkout Link -->
     <div class="bg-cream-100 border-t border-cream-200 p-5 space-y-4">
       <div class="space-y-1.5 text-sm">
         <div class="flex justify-between text-navy-800">
@@ -1070,7 +977,7 @@
       </div>
 
       <div class="space-y-2">
-        <a href="https://www.wilmettebikeandsport.com" target="_blank" rel="noopener noreferrer"
+        <a id="cart-checkout-btn" href="https://www.wilmettebikeandsport.com" target="_blank" rel="noopener noreferrer"
            class="w-full py-3.5 px-4 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
           <span>Proceed to Official Checkout →</span>
         </a>
@@ -1078,11 +985,278 @@
           <button type="button" onclick="clearCart()" class="underline hover:text-navy-900 font-semibold">
             Clear Bag
           </button>
-          <span>SSL Store: wilmettebikeandsport.com</span>
+          <span id="cart-checkout-host-label" class="truncate max-w-[210px]">Target: wilmettebikeandsport.com</span>
         </div>
       </div>
     </div>
   </aside>
+
+  <!-- DEV BUILD PASSWORD MODAL -->
+  <div id="dev-auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white text-navy-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-500/50 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600">Protected Workspace</span>
+          <h3 class="font-serif text-xl font-bold text-navy-900">Enter Dev Build Passcode</h3>
+        </div>
+        <button type="button" onclick="closeDevAuthModal()" class="w-8 h-8 rounded-lg bg-cream-100 hover:bg-cream-200 font-bold text-navy-900">✕</button>
+      </div>
+      <p class="text-xs text-navy-700 leading-relaxed">
+        Unlock the Dev Build studio to edit site copy, change product &amp; checkout links, add new featured products or team stores, and embed a video in the top Shop Reel showcase.
+      </p>
+      <form onsubmit="verifyDevPasscode(event)" class="space-y-3">
+        <div>
+          <label for="dev-password-input" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Passcode</label>
+          <input id="dev-password-input" type="password" required autocomplete="off" placeholder="Enter passcode..."
+                 class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3.5 py-2.5 text-sm font-mono focus:border-forest-700 focus:outline-none" />
+          <p id="dev-auth-error" class="hidden text-xs font-bold text-red-700 mt-1">Incorrect passcode. Please try again.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeDevAuthModal()" class="px-4 py-2 rounded-xl bg-cream-100 text-navy-800 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 text-xs font-bold shadow-md">
+            Unlock Dev Build →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HELPFUL DEV BUILD STUDIO DRAWER / WORKSPACE -->
+  <div id="dev-studio-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex justify-end">
+    <div class="bg-cream-50 text-navy-900 w-full max-w-3xl h-full overflow-y-auto shadow-2xl border-l-4 border-amber-600 flex flex-col">
+      <!-- Studio Top Bar -->
+      <div class="sticky top-0 z-20 bg-navy-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-600 text-navy-900 font-mono text-[10px] font-extrabold uppercase">Dev Build Active</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold">Wilmette Shop Studio &amp; Link/Content Editor</h2>
+          </div>
+          <p class="text-[11px] text-cream-200/80 mt-0.5">Changes apply live to the page &amp; save automatically in your browser (<code class="text-amber-300">localStorage</code>).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetAllDevChanges()"
+                  class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-red-600/80 text-white text-xs font-bold border border-white/15 transition">
+            Reset Defaults
+          </button>
+          <button type="button" onclick="closeDevStudio()"
+                  class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-navy-900 text-xs font-bold">
+            Done &amp; View Site
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Navigation Tabs -->
+      <div class="bg-white border-b border-cream-200 px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" id="devtab-video" onclick="switchDevTab('video')" class="dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white">
+          🎬 Top Video Showcase
+        </button>
+        <button type="button" id="devtab-products" onclick="switchDevTab('products')" class="dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cream-100 text-navy-800 hover:bg-cream-200">
+          🛍️ Products &amp; Links
+        </button>
+        <button type="button" id="devtab-teams" onclick="switchDevTab('teams')" class="dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cream-100 text-navy-800 hover:bg-cream-200">
+          🏆 Teams &amp; Store URLs
+        </button>
+        <button type="button" id="devtab-text" onclick="switchDevTab('text')" class="dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cream-100 text-navy-800 hover:bg-cream-200">
+          ✏️ Text &amp; Checkout
+        </button>
+      </div>
+
+      <!-- Studio Body Panels -->
+      <div class="p-5 sm:p-6 space-y-6 flex-1">
+
+        <!-- PANEL 1: TOP VIDEO SHOWCASE -->
+        <div id="devpanel-video" class="dev-panel space-y-5">
+          <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-navy-900">1. Add or Update the Top "Shop Reel Showcase" Video</h3>
+              <p class="text-xs text-navy-700 mt-1 leading-relaxed">
+                Paste a direct video link (<code>.mp4</code> / <code>.webm</code>) or a <strong>YouTube / YouTube Shorts</strong> link. You can even select a local video file from your computer to preview right away.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-8">
+                <label for="dev-video-url" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Video URL (MP4, WebM, or YouTube Link)</label>
+                <input id="dev-video-url" type="url" placeholder="https://www.youtube.com/watch?v=... or https://.../shop-reel.mp4"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm focus:border-forest-700 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-4">
+                <label for="dev-video-title" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Badge Label</label>
+                <input id="dev-video-title" type="text" placeholder="Shop Reel Live"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm focus:border-forest-700 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="applyVideoFromInput()"
+                      class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold">
+                Apply Video to Top Showcase
+              </button>
+              <label class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-900 text-xs font-bold cursor-pointer border border-cream-200">
+                <span>📁 Pick Local Video File</span>
+                <input type="file" accept="video/*" onchange="handleLocalVideoFile(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearTopVideo()"
+                      class="px-3.5 py-2 rounded-xl bg-white hover:bg-cream-100 text-navy-800 text-xs font-bold border border-cream-200">
+                Use Heritage Crest Placeholder
+              </button>
+            </div>
+            <p id="dev-video-status" class="text-xs font-semibold text-forest-700"></p>
+          </div>
+        </div>
+
+        <!-- PANEL 2: PRODUCTS & LINKS -->
+        <div id="devpanel-products" class="dev-panel hidden space-y-5">
+          <!-- Add New Product Form -->
+          <form onsubmit="addFeaturedProductFromDev(event)" class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-navy-900">Add a New Featured Product</h3>
+              <p class="text-xs text-navy-700 mt-1">
+                Give each product a custom link (for example, a direct Squarespace product page or team gear URL). When added to the bag, that product’s link is used for checkout!
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="new-prod-name" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Product Name</label>
+                <input id="new-prod-name" type="text" required placeholder="e.g., Wilmette Cycling Jersey"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="new-prod-tag" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Department Tag</label>
+                <input id="new-prod-tag" type="text" required placeholder="e.g., Bike Shop"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="new-prod-price" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Price (USD)</label>
+                <input id="new-prod-price" type="number" step="0.01" min="0.50" required placeholder="42.00"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="new-prod-url" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Product / Checkout Link (URL)</label>
+                <input id="new-prod-url" type="url" required value="https://www.wilmettebikeandsport.com"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm font-mono" />
+              </div>
+              <div>
+                <label for="new-prod-desc" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Short Description</label>
+                <input id="new-prod-desc" type="text" required placeholder="Breathable club fit for Green Bay Trail rides."
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold">
+              + Add Featured Product
+            </button>
+          </form>
+
+          <!-- Edit Existing Featured Products & Links -->
+          <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-3">
+            <h3 class="font-serif text-lg font-bold text-navy-900">Edit Existing Products &amp; Their Links</h3>
+            <div id="dev-products-editor-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: TEAMS & STORE URLS -->
+        <div id="devpanel-teams" class="dev-panel hidden space-y-5">
+          <!-- Add New Team Form -->
+          <form onsubmit="addTeamFromDev(event)" class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-navy-900">Add a New Team or Outfitter Store</h3>
+              <p class="text-xs text-navy-700 mt-1">Add a new school, travel squad, or camp store and set its live store link.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="new-team-name" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Team / School Name</label>
+                <input id="new-team-name" type="text" required placeholder="e.g., Wilmette Rowing Club"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="new-team-sport" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Sport Category</label>
+                <select id="new-team-sport" class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm font-semibold">
+                  <option value="Basketball">Basketball</option>
+                  <option value="Hockey">Hockey</option>
+                  <option value="Baseball & Softball">Baseball &amp; Softball</option>
+                  <option value="Lacrosse">Lacrosse</option>
+                  <option value="Schools & Camps">Schools &amp; Camps</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="new-team-url" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Live Team Store Link (URL)</label>
+                <input id="new-team-url" type="url" required value="https://www.wilmettebikeandsport.com"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm font-mono" />
+              </div>
+              <div>
+                <label for="new-team-note" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Short Program Note</label>
+                <input id="new-team-note" type="text" required placeholder="Team hoodies, warm-up gear &amp; sideline wear"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold">
+              + Add Team to Portal
+            </button>
+          </form>
+
+          <!-- Edit Existing Team Links & Names -->
+          <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-3">
+            <h3 class="font-serif text-lg font-bold text-navy-900">Edit Team Names &amp; Store Links</h3>
+            <div id="dev-teams-editor-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: TEXT & CHECKOUT -->
+        <div id="devpanel-text" class="dev-panel hidden space-y-5">
+          <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-navy-900">Edit Key Site Copy &amp; Default Checkout Link</h3>
+              <p class="text-xs text-navy-700 mt-1">
+                Customize headlines, banners, and the default checkout link used when items don’t have a custom product URL.
+              </p>
+            </div>
+
+            <div>
+              <label for="dev-default-checkout-url" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Default Checkout URL</label>
+              <input id="dev-default-checkout-url" type="url" oninput="saveTextSettingsFromInputs()"
+                     class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm font-mono" />
+            </div>
+
+            <div>
+              <label for="dev-hero-headline-input" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Hero Headline</label>
+              <input id="dev-hero-headline-input" type="text" oninput="saveTextSettingsFromInputs()"
+                     class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+            </div>
+
+            <div>
+              <label for="dev-hero-subcopy-input" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Hero Subcopy</label>
+              <textarea id="dev-hero-subcopy-input" rows="3" oninput="saveTextSettingsFromInputs()"
+                        class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dev-featured-heading-input" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Featured Gear Section Title</label>
+                <input id="dev-featured-heading-input" type="text" oninput="saveTextSettingsFromInputs()"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="dev-team-heading-input" class="block text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">Team Portal Section Title</label>
+                <input id="dev-team-heading-input" type="text" oninput="saveTextSettingsFromInputs()"
+                       class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- TOAST FEEDBACK BANNER -->
   <div id="bag-toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-navy-900 text-white px-4 py-2.5 rounded-full shadow-xl border border-amber-500/50 text-xs sm:text-sm font-semibold flex items-center gap-2.5">
@@ -1093,13 +1267,58 @@
 
   <!-- VANILLA JAVASCRIPT -->
   <script>
+    const DEV_PASSCODE = 'wilmette1932';
+    const STORAGE_KEY = 'wilmette_shop_dev_state_v1';
     const WILMETTE_TAX_RATE = 0.1025;
-    let cart = [];
-    let fulfillmentMode = 'pickup';
-    let activeSportFilter = 'All Teams';
 
-    // 20-Team Outfitter Dataset (17 Local Programs + 3 Customizable Seasonal Team Slots)
-    const TEAMS = [
+    const DEFAULT_FEATURED_PRODUCTS = [
+      {
+        id: 'feat-rope-cap',
+        tag: 'Sideline Cap',
+        team: 'Shop Classics',
+        item: "Coach's Rope Style Cap",
+        desc: 'Classic braided rope bill with structured crown and North Shore athletic heritage styling.',
+        price: 30.00,
+        size: 'OSFA',
+        sizeMode: 'fixed',
+        url: 'https://www.wilmettebikeandsport.com'
+      },
+      {
+        id: 'feat-crusaders-shirt',
+        tag: 'Crusaders Basketball',
+        team: 'Crusaders Basketball',
+        item: 'Crusaders Shooting Shirt',
+        desc: 'Lightweight moisture-wicking warm-up top built for pre-game shootarounds and practices.',
+        price: 26.00,
+        size: 'AS',
+        sizeMode: 'apparel',
+        url: 'https://www.wilmettebikeandsport.com'
+      },
+      {
+        id: 'feat-trail-kit',
+        tag: 'Bike Bench Essential',
+        team: 'Bike Department',
+        item: 'Trail Saddle Tube & Lever Kit',
+        desc: 'Reliable inner tube plus tire levers for quick Green Bay Trail roadside peace of mind.',
+        price: 14.00,
+        size: 'Standard',
+        sizeMode: 'fixed',
+        url: 'https://www.wilmettebikeandsport.com'
+      },
+      {
+        id: 'feat-skate-card',
+        tag: '30+ Yrs Skate Bench',
+        team: 'Skate Department',
+        item: '5-Sharpen Skate Punch Card',
+        desc: 'Multi-sharpening card for hockey, figure, or recreational skates with custom hollow notes.',
+        price: 45.00,
+        size: '5-Pack',
+        sizeMode: 'fixed',
+        url: 'https://www.wilmettebikeandsport.com'
+      }
+    ];
+
+    const DEFAULT_TEAMS = [
       { id: 'crusaders-bball', name: 'Crusaders Basketball', sport: 'Basketball', note: 'Court warm-ups, shooting shirts & sideline spirit wear', url: 'https://www.wilmettebikeandsport.com' },
       { id: 'nt-softball', name: 'New Trier Trevians Softball', sport: 'Baseball & Softball', note: 'Diamond hoodies, practice tees & dugout gear', url: 'https://www.wilmettebikeandsport.com' },
       { id: 'nt-hockey', name: 'New Trier Hockey', sport: 'Hockey', note: 'Rink apparel, warm-up sweats & fan essentials', url: 'https://www.wilmettebikeandsport.com' },
@@ -1140,6 +1359,57 @@
       'Lacrosse',
       'Schools & Camps'
     ];
+
+    let state = {
+      defaultCheckoutUrl: 'https://www.wilmettebikeandsport.com',
+      heroHeadline: 'The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>',
+      heroSubcopy: 'Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting—no appointment required.',
+      featuredHeading: 'Ready-to-Grab Sideline & Court Staples',
+      teamHeading: 'Team Outfitter & Spirit Wear Portal',
+      videoUrl: '',
+      videoBadge: 'Shop Reel Showcase',
+      featuredProducts: JSON.parse(JSON.stringify(DEFAULT_FEATURED_PRODUCTS)),
+      teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS))
+    };
+
+    let cart = [];
+    let fulfillmentMode = 'pickup';
+    let activeSportFilter = 'All Teams';
+    let devUnlocked = false;
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            featuredProducts: Array.isArray(parsed.featuredProducts) && parsed.featuredProducts.length
+              ? parsed.featuredProducts
+              : JSON.parse(JSON.stringify(DEFAULT_FEATURED_PRODUCTS)),
+            teams: Array.isArray(parsed.teams) && parsed.teams.length
+              ? parsed.teams
+              : JSON.parse(JSON.stringify(DEFAULT_TEAMS))
+          };
+        }
+      } catch (err) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function persistState() {
+      try {
+        // Avoid persisting huge temporary blob URLs across reloads
+        const toSave = { ...state };
+        if (toSave.videoUrl && toSave.videoUrl.startsWith('blob:')) {
+          toSave.videoUrl = '';
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
 
     // 1. Live America/Chicago Shop Status Checker
     function updateShopStatus() {
@@ -1199,7 +1469,7 @@
       }
     }
 
-    // 2. Hero Reel Preview Toggle
+    // 2. Hero Reel Preview & Dynamic Video Rendering
     function toggleReelPreview() {
       const ticker = document.getElementById('reel-highlight-ticker');
       const label = document.getElementById('reel-btn-label');
@@ -1211,6 +1481,132 @@
         ticker.classList.add('hidden');
         label.textContent = 'Preview Bench Highlights';
       }
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+        /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const match = url.match(re);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function renderHeroVideo() {
+      const videoLayer = document.getElementById('hero-video-layer');
+      const placeholderSvg = document.getElementById('hero-placeholder-svg');
+      const placeholderCenter = document.getElementById('hero-placeholder-center');
+      const badgeText = document.getElementById('hero-reel-badge-text');
+      const modeTag = document.getElementById('hero-reel-mode-tag');
+
+      if (badgeText) {
+        badgeText.textContent = state.videoBadge || 'Shop Reel Showcase';
+      }
+
+      const rawUrl = (state.videoUrl || '').trim();
+      if (!rawUrl) {
+        videoLayer.innerHTML = '';
+        videoLayer.classList.add('hidden');
+        if (placeholderSvg) placeholderSvg.classList.remove('hidden');
+        if (placeholderCenter) placeholderCenter.classList.remove('hidden');
+        if (modeTag) modeTag.textContent = '9:16 / 4K READY';
+        return;
+      }
+
+      const ytId = extractYouTubeId(rawUrl);
+      if (placeholderSvg) placeholderSvg.classList.add('hidden');
+      if (placeholderCenter) placeholderCenter.classList.add('hidden');
+      videoLayer.classList.remove('hidden');
+
+      if (ytId) {
+        if (modeTag) modeTag.textContent = 'YOUTUBE REEL';
+        videoLayer.innerHTML = `
+          <iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&playsinline=1&rel=0"
+                  title="Wilmette Shop Video Showcase"
+                  class="w-full h-full border-0"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen></iframe>`;
+      } else {
+        if (modeTag) modeTag.textContent = '4K VIDEO LOOP';
+        const safeUrl = rawUrl.replace(/"/g, '&quot;');
+        videoLayer.innerHTML = `
+          <video src="${safeUrl}" autoplay muted loop playsinline controls
+                 class="w-full h-full object-cover"></video>`;
+      }
+    }
+
+    // Apply Text Overrides
+    function applyTextOverrides() {
+      const h1 = document.getElementById('editable-hero-headline');
+      const sub = document.getElementById('editable-hero-subcopy');
+      const featH = document.getElementById('editable-featured-heading');
+      const teamH = document.getElementById('editable-team-heading');
+
+      if (h1 && state.heroHeadline) h1.innerHTML = state.heroHeadline;
+      if (sub && state.heroSubcopy) sub.innerHTML = state.heroSubcopy;
+      if (featH && state.featuredHeading) featH.textContent = state.featuredHeading;
+      if (teamH && state.teamHeading) teamH.textContent = state.teamHeading;
+
+      updateCartCheckoutTargetDisplay();
+    }
+
+    // Render Featured Products Strip
+    function renderFeaturedProducts() {
+      const grid = document.getElementById('featured-gear-grid');
+      if (!grid) return;
+
+      grid.innerHTML = state.featuredProducts.map((prod, idx) => {
+        const sizeControl = prod.sizeMode === 'apparel'
+          ? `<select id="feat-size-${idx}" aria-label="${prod.item} size" class="text-xs font-semibold bg-cream-50 border border-cream-200 rounded-lg px-2 py-1 text-navy-900">
+               <option value="YM">YM</option>
+               <option value="YL">YL</option>
+               <option value="AS" selected>AS</option>
+               <option value="AM">AM</option>
+               <option value="AL">AL</option>
+               <option value="AXL">AXL</option>
+             </select>`
+          : `<span class="text-[11px] font-semibold text-navy-700">${prod.size || 'Standard'}</span>`;
+
+        return `
+          <div class="bg-white rounded-xl p-4 border border-cream-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">${prod.tag || 'Shop Gear'}</span>
+                <span class="font-bold text-sm text-navy-900">$${Number(prod.price).toFixed(2)}</span>
+              </div>
+              <h3 class="font-bold text-sm text-navy-900">${prod.item}</h3>
+              <p class="text-xs text-navy-700 mt-1">${prod.desc}</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
+              ${sizeControl}
+              <button type="button" onclick="addFeaturedProductToBag(${idx})"
+                      class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
+                + Add to Bag
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function addFeaturedProductToBag(idx) {
+      const prod = state.featuredProducts[idx];
+      if (!prod) return;
+      const sizeEl = document.getElementById(`feat-size-${idx}`);
+      const chosenSize = sizeEl ? sizeEl.value : (prod.size || 'Standard');
+      const targetUrl = (prod.url && prod.url.trim()) ? prod.url.trim() : state.defaultCheckoutUrl;
+
+      addToBag({
+        id: `${prod.id}-${chosenSize}`,
+        team: prod.team || 'Wilmette Shop',
+        item: prod.item,
+        size: chosenSize,
+        price: Number(prod.price),
+        url: targetUrl
+      });
     }
 
     // 3. Service Estimator Data & Auto-Selecting Jump Helper
@@ -1318,7 +1714,7 @@
       }
     }
 
-    // 4. 20-Team Portal Rendering & Filtering
+    // 4. Team Portal Rendering & Filtering
     function renderSportFilterPills() {
       const container = document.getElementById('sport-filter-pills');
       if (!container) return;
@@ -1346,7 +1742,7 @@
       }
     }
 
-    function addTeamItemToBag(teamId, teamName) {
+    function addTeamItemToBag(teamId, teamName, teamUrl) {
       const garmentSelect = document.getElementById(`garment-${teamId}`);
       const sizeSelect = document.getElementById(`size-${teamId}`);
       if (!garmentSelect || !sizeSelect) return;
@@ -1360,7 +1756,8 @@
         team: teamName,
         item: itemName,
         size: size,
-        price: price
+        price: price,
+        url: (teamUrl && teamUrl.trim()) ? teamUrl.trim() : state.defaultCheckoutUrl
       });
     }
 
@@ -1372,7 +1769,7 @@
 
       const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
 
-      const filtered = TEAMS.filter(team => {
+      const filtered = state.teams.filter(team => {
         const matchesSport = activeSportFilter === 'All Teams' || team.sport === activeSportFilter;
         const matchesQuery = !query ||
           team.name.toLowerCase().includes(query) ||
@@ -1382,7 +1779,7 @@
       });
 
       if (countEl) {
-        countEl.textContent = `Showing ${filtered.length} of ${TEAMS.length} North Shore Team Stores`;
+        countEl.textContent = `Showing ${filtered.length} of ${state.teams.length} North Shore Team Stores`;
       }
 
       if (filtered.length === 0) {
@@ -1391,7 +1788,7 @@
             <p class="font-serif text-lg font-bold text-navy-900">No matching team store found</p>
             <p class="text-sm text-navy-700 mt-1">Try clearing your search or selecting "All Teams" above.</p>
             <button type="button" onclick="resetTeamFilters()" class="mt-4 px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold">
-              Show All 20 Teams
+              Show All Teams
             </button>
           </div>`;
         return;
@@ -1401,59 +1798,62 @@
         `<option value="${g.label}" data-price="${g.price.toFixed(2)}">${g.label} ($${g.price.toFixed(0)})</option>`
       ).join('');
 
-      grid.innerHTML = filtered.map(team => `
-        <article class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm hover:border-forest-700/50 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-navy-900 text-amber-400">${team.sport}</span>
-              <span id="price-${team.id}" class="text-sm font-extrabold text-forest-700">$35.00</span>
-            </div>
-            <h3 class="font-serif text-lg font-bold text-navy-900">${team.name}</h3>
-            <p class="text-xs text-navy-700 mt-1 leading-relaxed">${team.note}</p>
-
-            <div class="mt-4 space-y-2.5">
-              <div>
-                <label for="garment-${team.id}" class="block text-[11px] font-bold uppercase tracking-wider text-navy-700 mb-1">Apparel Item</label>
-                <select id="garment-${team.id}" onchange="handleTeamGarmentChange('${team.id}')"
-                        class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900 focus:border-forest-700 focus:outline-none">
-                  ${garmentOptionsHtml}
-                </select>
+      grid.innerHTML = filtered.map(team => {
+        const safeName = team.name.replace(/'/g, "\\'");
+        const safeUrl = (team.url || state.defaultCheckoutUrl).replace(/'/g, "\\'");
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm hover:border-forest-700/50 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-navy-900 text-amber-400">${team.sport}</span>
+                <span id="price-${team.id}" class="text-sm font-extrabold text-forest-700">$35.00</span>
               </div>
+              <h3 class="font-serif text-lg font-bold text-navy-900">${team.name}</h3>
+              <p class="text-xs text-navy-700 mt-1 leading-relaxed">${team.note}</p>
 
-              <div>
-                <label for="size-${team.id}" class="block text-[11px] font-bold uppercase tracking-wider text-navy-700 mb-1">Youth / Adult Size</label>
-                <select id="size-${team.id}"
-                        class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900 focus:border-forest-700 focus:outline-none">
-                  <optgroup label="Youth Sizes">
-                    <option value="Youth YS">Youth YS</option>
-                    <option value="Youth YM">Youth YM</option>
-                    <option value="Youth YL">Youth YL</option>
-                  </optgroup>
-                  <optgroup label="Adult Sizes">
-                    <option value="Adult S">Adult S</option>
-                    <option value="Adult M" selected>Adult M</option>
-                    <option value="Adult L">Adult L</option>
-                    <option value="Adult XL">Adult XL</option>
-                    <option value="Adult XXL">Adult XXL</option>
-                  </optgroup>
-                </select>
+              <div class="mt-4 space-y-2.5">
+                <div>
+                  <label for="garment-${team.id}" class="block text-[11px] font-bold uppercase tracking-wider text-navy-700 mb-1">Apparel Item</label>
+                  <select id="garment-${team.id}" onchange="handleTeamGarmentChange('${team.id}')"
+                          class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900 focus:border-forest-700 focus:outline-none">
+                    ${garmentOptionsHtml}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="size-${team.id}" class="block text-[11px] font-bold uppercase tracking-wider text-navy-700 mb-1">Youth / Adult Size</label>
+                  <select id="size-${team.id}"
+                          class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900 focus:border-forest-700 focus:outline-none">
+                    <optgroup label="Youth Sizes">
+                      <option value="Youth YS">Youth YS</option>
+                      <option value="Youth YM">Youth YM</option>
+                      <option value="Youth YL">Youth YL</option>
+                    </optgroup>
+                    <optgroup label="Adult Sizes">
+                      <option value="Adult S">Adult S</option>
+                      <option value="Adult M" selected>Adult M</option>
+                      <option value="Adult L">Adult L</option>
+                      <option value="Adult XL">Adult XL</option>
+                      <option value="Adult XXL">Adult XXL</option>
+                    </optgroup>
+                  </select>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="mt-4 pt-3.5 border-t border-cream-200 flex items-center justify-between gap-2">
-            <button type="button" onclick="addTeamItemToBag('${team.id}', '${team.name.replace(/'/g, "\\'")}')"
-                    class="px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
-              + Add to Bag
-            </button>
-            <a href="${team.url}" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-bold text-navy-900 hover:text-forest-700 inline-flex items-center gap-1">
-              <span>Open Live Team Store</span>
-              <span>→</span>
-            </a>
-          </div>
-        </article>
-      `).join('');
+            <div class="mt-4 pt-3.5 border-t border-cream-200 flex items-center justify-between gap-2">
+              <button type="button" onclick="addTeamItemToBag('${team.id}', '${safeName}', '${safeUrl}')"
+                      class="px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-bold transition active:scale-95">
+                + Add to Bag
+              </button>
+              <a href="${team.url || state.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-bold text-navy-900 hover:text-forest-700 inline-flex items-center gap-1">
+                <span>Open Live Team Store</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>`;
+      }).join('');
     }
 
     function resetTeamFilters() {
@@ -1465,10 +1865,33 @@
     }
 
     // 5. Shopping Bag & Slide-Out Cart Drawer Logic
+    function getActiveCheckoutUrl() {
+      if (cart.length > 0 && cart[cart.length - 1].url) {
+        return cart[cart.length - 1].url;
+      }
+      return state.defaultCheckoutUrl || 'https://www.wilmettebikeandsport.com';
+    }
+
+    function updateCartCheckoutTargetDisplay() {
+      const btn = document.getElementById('cart-checkout-btn');
+      const hostLabel = document.getElementById('cart-checkout-host-label');
+      const targetUrl = getActiveCheckoutUrl();
+      if (btn) btn.href = targetUrl;
+      if (hostLabel) {
+        try {
+          const parsed = new URL(targetUrl);
+          hostLabel.textContent = `Target: ${parsed.hostname}${parsed.pathname !== '/' ? parsed.pathname : ''}`;
+        } catch {
+          hostLabel.textContent = `Target: ${targetUrl}`;
+        }
+      }
+    }
+
     function addToBag(product) {
       const existing = cart.find(entry => entry.id === product.id);
       if (existing) {
         existing.qty += 1;
+        if (product.url) existing.url = product.url;
       } else {
         cart.push({ ...product, qty: 1 });
       }
@@ -1508,7 +1931,7 @@
       } else {
         shipBtn.className = 'px-3 py-2 rounded-lg bg-forest-700 text-white border border-forest-700 text-left';
         pickupBtn.className = 'px-3 py-2 rounded-lg bg-white text-navy-800 border border-cream-200 text-left hover:bg-cream-100';
-        label.textContent = 'Calculated at Official Store Checkout';
+        label.textContent = 'Opens Configured Item / Store Link';
       }
     }
 
@@ -1532,16 +1955,17 @@
               <div class="w-12 h-12 mx-auto rounded-full bg-cream-100 text-navy-700 flex items-center justify-center font-bold text-xl">🛍️</div>
               <p class="font-serif font-bold text-navy-900">Your bag is currently empty</p>
               <p class="text-xs text-navy-700 leading-relaxed">
-                Add a Coach’s Rope Style Cap, Crusaders Shooting Shirt, or gear from any of our 20 North Shore team stores.
+                Add a Coach’s Rope Style Cap, Crusaders Shooting Shirt, or gear from any team store.
               </p>
             </div>`;
         } else {
           listEl.innerHTML = cart.map((entry, idx) => `
             <div class="bg-cream-50 rounded-xl p-3.5 border border-cream-200 flex items-start justify-between gap-3">
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-forest-700">${entry.team}</div>
                 <div class="font-bold text-sm text-navy-900 truncate">${entry.item}</div>
                 <div class="text-xs text-navy-700 mt-0.5">Size: <strong>${entry.size}</strong> • $${entry.price.toFixed(2)} each</div>
+                ${entry.url ? `<a href="${entry.url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-navy-700 underline mt-1 truncate max-w-full">Item Link: ${entry.url}</a>` : ''}
                 <div class="flex items-center gap-2 mt-2.5">
                   <button type="button" onclick="changeCartQty(${idx}, -1)" aria-label="Decrease quantity"
                           class="w-7 h-7 rounded-lg bg-white border border-cream-200 font-bold text-navy-900 hover:bg-cream-100">−</button>
@@ -1563,6 +1987,7 @@
       document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
       document.getElementById('cart-tax').textContent = `$${tax.toFixed(2)}`;
       document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+      updateCartCheckoutTargetDisplay();
     }
 
     function openCartDrawer() {
@@ -1633,10 +2058,282 @@
       document.getElementById('bike-stage-notes').textContent = notes;
     }
 
+    // 7. DEV BUILD AUTHENTICATION & STUDIO WORKSPACE
+    function openDevAuthModal() {
+      if (devUnlocked) {
+        openDevStudio();
+        return;
+      }
+      const modal = document.getElementById('dev-auth-modal');
+      const input = document.getElementById('dev-password-input');
+      const err = document.getElementById('dev-auth-error');
+      err.classList.add('hidden');
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeDevAuthModal() {
+      document.getElementById('dev-auth-modal').classList.add('hidden');
+    }
+
+    function verifyDevPasscode(e) {
+      e.preventDefault();
+      const input = document.getElementById('dev-password-input');
+      const err = document.getElementById('dev-auth-error');
+      if (input.value.trim() === DEV_PASSCODE) {
+        devUnlocked = true;
+        err.classList.add('hidden');
+        closeDevAuthModal();
+        openDevStudio();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openDevStudio() {
+      syncDevStudioInputs();
+      renderDevProductsEditor();
+      renderDevTeamsEditor();
+      document.getElementById('dev-studio-drawer').classList.remove('hidden');
+    }
+
+    function closeDevStudio() {
+      document.getElementById('dev-studio-drawer').classList.add('hidden');
+    }
+
+    function switchDevTab(tabName) {
+      document.querySelectorAll('.dev-tab').forEach(btn => {
+        btn.className = 'dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cream-100 text-navy-800 hover:bg-cream-200';
+      });
+      document.querySelectorAll('.dev-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      const activeBtn = document.getElementById(`devtab-${tabName}`);
+      const activePanel = document.getElementById(`devpanel-${tabName}`);
+      if (activeBtn) activeBtn.className = 'dev-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white';
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    function syncDevStudioInputs() {
+      document.getElementById('dev-video-url').value = state.videoUrl || '';
+      document.getElementById('dev-video-title').value = state.videoBadge || 'Shop Reel Showcase';
+      document.getElementById('dev-default-checkout-url').value = state.defaultCheckoutUrl || '';
+      document.getElementById('dev-hero-headline-input').value = state.heroHeadline || '';
+      document.getElementById('dev-hero-subcopy-input').value = state.heroSubcopy || '';
+      document.getElementById('dev-featured-heading-input').value = state.featuredHeading || '';
+      document.getElementById('dev-team-heading-input').value = state.teamHeading || '';
+    }
+
+    function applyVideoFromInput() {
+      const url = document.getElementById('dev-video-url').value.trim();
+      const badge = document.getElementById('dev-video-title').value.trim();
+      state.videoUrl = url;
+      state.videoBadge = badge || 'Shop Reel Showcase';
+      persistState();
+      renderHeroVideo();
+      document.getElementById('dev-video-status').textContent = url
+        ? `Active video updated in top Shop Reel showcase.`
+        : `Cleared video URL; showing heritage showcase.`;
+    }
+
+    function handleLocalVideoFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      state.videoUrl = objectUrl;
+      if (!document.getElementById('dev-video-title').value.trim()) {
+        state.videoBadge = 'Local 4K Clip';
+      }
+      document.getElementById('dev-video-url').value = objectUrl;
+      renderHeroVideo();
+      document.getElementById('dev-video-status').textContent = `Loaded local preview: ${file.name} (active in current session).`;
+    }
+
+    function clearTopVideo() {
+      state.videoUrl = '';
+      state.videoBadge = 'Shop Reel Showcase';
+      document.getElementById('dev-video-url').value = '';
+      document.getElementById('dev-video-title').value = 'Shop Reel Showcase';
+      persistState();
+      renderHeroVideo();
+      document.getElementById('dev-video-status').textContent = 'Reset top showcase to default heritage visual.';
+    }
+
+    function saveTextSettingsFromInputs() {
+      state.defaultCheckoutUrl = document.getElementById('dev-default-checkout-url').value.trim() || 'https://www.wilmettebikeandsport.com';
+      state.heroHeadline = document.getElementById('dev-hero-headline-input').value;
+      state.heroSubcopy = document.getElementById('dev-hero-subcopy-input').value;
+      state.featuredHeading = document.getElementById('dev-featured-heading-input').value;
+      state.teamHeading = document.getElementById('dev-team-heading-input').value;
+      persistState();
+      applyTextOverrides();
+    }
+
+    function renderDevProductsEditor() {
+      const list = document.getElementById('dev-products-editor-list');
+      if (!list) return;
+
+      list.innerHTML = state.featuredProducts.map((prod, idx) => `
+        <div class="p-3.5 rounded-xl bg-cream-50 border border-cream-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-navy-900">#${idx + 1} • ${prod.item}</span>
+            <button type="button" onclick="deleteFeaturedProduct(${idx})" class="text-[11px] font-bold text-red-700 hover:underline">Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" value="${prod.item.replace(/"/g, '&quot;')}" aria-label="Product title"
+                   onchange="updateFeaturedProduct(${idx}, 'item', this.value)"
+                   class="rounded-lg border border-cream-200 bg-white px-2.5 py-1.5 text-xs font-semibold" />
+            <input type="number" step="0.01" value="${Number(prod.price).toFixed(2)}" aria-label="Product price"
+                   onchange="updateFeaturedProduct(${idx}, 'price', parseFloat(this.value) || 0)"
+                   class="rounded-lg border border-cream-200 bg-white px-2.5 py-1.5 text-xs font-mono" />
+            <input type="url" value="${(prod.url || '').replace(/"/g, '&quot;')}" placeholder="Product link URL" aria-label="Product link URL"
+                   onchange="updateFeaturedProduct(${idx}, 'url', this.value)"
+                   class="rounded-lg border border-cream-200 bg-white px-2.5 py-1.5 text-xs font-mono" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateFeaturedProduct(idx, field, value) {
+      if (!state.featuredProducts[idx]) return;
+      state.featuredProducts[idx][field] = value;
+      persistState();
+      renderFeaturedProducts();
+    }
+
+    function deleteFeaturedProduct(idx) {
+      state.featuredProducts.splice(idx, 1);
+      persistState();
+      renderFeaturedProducts();
+      renderDevProductsEditor();
+    }
+
+    function addFeaturedProductFromDev(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const tag = document.getElementById('new-prod-tag').value.trim();
+      const price = parseFloat(document.getElementById('new-prod-price').value);
+      const url = document.getElementById('new-prod-url').value.trim() || state.defaultCheckoutUrl;
+      const desc = document.getElementById('new-prod-desc').value.trim();
+      if (!name || isNaN(price)) return;
+
+      state.featuredProducts.push({
+        id: `custom-prod-${Date.now()}`,
+        tag: tag || 'Shop Gear',
+        team: tag || 'Wilmette Shop',
+        item: name,
+        desc: desc || 'Available at Wilmette Bicycle & Sport Shop.',
+        price: price,
+        size: 'OSFA',
+        sizeMode: 'fixed',
+        url: url
+      });
+
+      persistState();
+      renderFeaturedProducts();
+      renderDevProductsEditor();
+      e.target.reset();
+      document.getElementById('new-prod-url').value = state.defaultCheckoutUrl;
+      showBagToast(`Added "${name}" to Featured Gear`);
+    }
+
+    function renderDevTeamsEditor() {
+      const list = document.getElementById('dev-teams-editor-list');
+      if (!list) return;
+
+      list.innerHTML = state.teams.map((team, idx) => `
+        <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div class="sm:col-span-4">
+            <input type="text" value="${team.name.replace(/"/g, '&quot;')}" aria-label="Team name"
+                   onchange="updateTeamField(${idx}, 'name', this.value)"
+                   class="w-full rounded-lg border border-cream-200 bg-white px-2.5 py-1.5 text-xs font-bold" />
+          </div>
+          <div class="sm:col-span-6">
+            <input type="url" value="${(team.url || '').replace(/"/g, '&quot;')}" placeholder="Team store link URL" aria-label="Team store link URL"
+                   onchange="updateTeamField(${idx}, 'url', this.value)"
+                   class="w-full rounded-lg border border-cream-200 bg-white px-2.5 py-1.5 text-xs font-mono" />
+          </div>
+          <div class="sm:col-span-2 text-right">
+            <button type="button" onclick="deleteTeamEntry(${idx})" class="text-[11px] font-bold text-red-700 hover:underline">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateTeamField(idx, field, value) {
+      if (!state.teams[idx]) return;
+      state.teams[idx][field] = value;
+      persistState();
+      renderTeamPortal();
+    }
+
+    function deleteTeamEntry(idx) {
+      state.teams.splice(idx, 1);
+      persistState();
+      renderTeamPortal();
+      renderDevTeamsEditor();
+    }
+
+    function addTeamFromDev(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-team-name').value.trim();
+      const sport = document.getElementById('new-team-sport').value;
+      const url = document.getElementById('new-team-url').value.trim() || state.defaultCheckoutUrl;
+      const note = document.getElementById('new-team-note').value.trim();
+      if (!name) return;
+
+      state.teams.push({
+        id: `team-${Date.now()}`,
+        name,
+        sport,
+        note: note || 'North Shore team & spirit wear outfitter',
+        url
+      });
+
+      persistState();
+      renderTeamPortal();
+      renderDevTeamsEditor();
+      e.target.reset();
+      document.getElementById('new-team-url').value = state.defaultCheckoutUrl;
+      showBagToast(`Added "${name}" to Team Portal`);
+    }
+
+    function resetAllDevChanges() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
+      state = {
+        defaultCheckoutUrl: 'https://www.wilmettebikeandsport.com',
+        heroHeadline: 'The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>',
+        heroSubcopy: 'Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting—no appointment required.',
+        featuredHeading: 'Ready-to-Grab Sideline & Court Staples',
+        teamHeading: 'Team Outfitter & Spirit Wear Portal',
+        videoUrl: '',
+        videoBadge: 'Shop Reel Showcase',
+        featuredProducts: JSON.parse(JSON.stringify(DEFAULT_FEATURED_PRODUCTS)),
+        teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS))
+      };
+      applyTextOverrides();
+      renderHeroVideo();
+      renderFeaturedProducts();
+      renderTeamPortal();
+      syncDevStudioInputs();
+      renderDevProductsEditor();
+      renderDevTeamsEditor();
+      updateBagUI();
+      showBagToast('Restored default shop content & links');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
       updateShopStatus();
       setInterval(updateShopStatus, 60000);
 
+      applyTextOverrides();
+      renderHeroVideo();
+      renderFeaturedProducts();
       selectEstimatorTab('bike');
       renderSportFilterPills();
       renderTeamPortal();
