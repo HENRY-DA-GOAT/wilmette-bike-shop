@@ -2,94 +2,135 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services &amp; Sizing | Wilmette Bicycle &amp; Sport Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Services &amp; Info | Wilmette Bicycle &amp; Sport Shop</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="shop-config.js"></script>
 </head>
-<body class="bg-[#FAF9F6] text-[#0B192C]">
-  <header class="sticky top-0 z-40 bg-[#0B192C] text-white border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="font-bold text-sm sm:text-base">Wilmette Bicycle &amp; Sport Shop • 1932</a>
+<body class="bg-[#FAF9F6] text-[#0B192C] antialiased">
+  <header class="sticky top-0 z-40 bg-[#0B192C] text-white shadow-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <a href="index.html" class="font-bold text-sm sm:text-base text-white">Wilmette Bicycle &amp; Sport Shop</a>
+        <div class="text-[11px] text-amber-400 font-mono" id="chicago-clock">Wilmette, IL (CT)</div>
+      </div>
       <nav aria-label="Primary Pages" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
         <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Home</a>
-        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white">Services &amp; Sizing</a>
+        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white">Services &amp; Info</a>
         <a href="teams.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Team Stores</a>
       </nav>
-      <a href="tel:+18472511404" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-xs font-bold">Call (847) 251-1404</a>
+      <a href="tel:+18472511404" class="px-3 py-2 rounded-xl bg-[#15803D] text-xs font-bold">Call (847) 251-1404</a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-2">
-        <h2 class="font-serif text-xl font-bold">Bicycle Sales &amp; Same-Day Repairs</h2>
-        <p class="text-sm text-[#0B192C]/80">Walk-in flats, safety tune-ups, drivetrain overhauls, and kids' bike trade-ins.</p>
-        <button type="button" onclick="setTab('bike')" class="text-sm font-bold text-[#15803D]">View Bike Repair Prep →</button>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-2">
-        <h2 class="font-serif text-xl font-bold">Pro Skate Sharpening (30+ Years)</h2>
-        <p class="text-sm text-[#0B192C]/80">Hockey, figure, and rec skates, custom hollows, blade profiling, and punch cards.</p>
-        <button type="button" onclick="setTab('skate')" class="text-sm font-bold text-[#15803D]">Check Skate Turnaround →</button>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-2">
-        <h2 class="font-serif text-xl font-bold">Baseball &amp; Softball Glove Repair</h2>
-        <p class="text-sm text-[#0B192C]/80">Full leather re-lacing, conditioning, bat regripping, and catcher's gear hardware.</p>
-        <button type="button" onclick="setTab('glove')" class="text-sm font-bold text-[#15803D]">Glove Re-Lacing Details →</button>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-2">
-        <h2 class="font-serif text-xl font-bold">Teams, Leagues &amp; Camp Outfitters</h2>
-        <p class="text-sm text-[#0B192C]/80">North Shore school athletics, uniforms, and summer camp packing lists.</p>
-        <button type="button" onclick="setTab('team')" class="text-sm font-bold text-[#15803D]">Checklist Info →</button>
-      </div>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#15803D]">Same-Day Flats &amp; Tunes</span>
+        <h2 class="font-serif text-2xl font-bold">Bicycle Sales &amp; Same-Day Repairs</h2>
+        <p class="text-sm text-[#0B192C]/80">Walk-in flats, safety tune-ups, drivetrain overhauls, kids' bikes, and kids' bike trade-in program.</p>
+        <button type="button" onclick="selectInfo('bike',true)" class="text-sm font-bold text-[#15803D] hover:underline">View Bike Repair Prep →</button>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FFFBEB] text-[#D97706]">30+ Years Experience</span>
+        <h2 class="font-serif text-2xl font-bold">Pro Skate Sharpening &amp; Blade Service</h2>
+        <p class="text-sm text-[#0B192C]/80">Hockey, figure, and rec skate sharpening, custom radiusing, holder/blade work, ice-to-inline conversions, and punch cards.</p>
+        <button type="button" onclick="selectInfo('skate',true)" class="text-sm font-bold text-[#15803D] hover:underline">Check Skate Turnaround →</button>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3F0E8]">Pro-Grade Rawhide</span>
+        <h2 class="font-serif text-2xl font-bold">Baseball &amp; Softball Glove Repair</h2>
+        <p class="text-sm text-[#0B192C]/80">Full and partial re-lacing, leather conditioning, bat regripping, and catcher's gear/helmet hardware.</p>
+        <button type="button" onclick="selectInfo('glove',true)" class="text-sm font-bold text-[#15803D] hover:underline">Glove Re-Lacing Details →</button>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#15803D]">Wilmette &amp; North Shore</span>
+        <h2 class="font-serif text-2xl font-bold">Teams, Leagues &amp; Camp Outfitters</h2>
+        <p class="text-sm text-[#0B192C]/80">North Shore school athletics, custom team orders, and summer camp packing checklists.</p>
+        <div class="flex flex-wrap gap-3 items-center">
+          <button type="button" onclick="selectInfo('team',true)" class="text-sm font-bold text-[#15803D] hover:underline">Checklist Info →</button>
+          <a href="mailto:wilmettesportshop@comcast.net" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0B192C] text-white">Email Inquiry</a>
+        </div>
+      </article>
     </section>
 
-    <section id="repair-estimator" class="bg-[#0B192C] text-white rounded-3xl p-6 sm:p-8 space-y-4">
-      <h2 class="font-serif text-2xl font-bold text-amber-400">Service &amp; Repair Estimator</h2>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="setTab('bike')" class="px-3.5 py-2 rounded-xl bg-[#15803D] text-xs font-bold">Bike Tune-Up / Flat</button>
-        <button type="button" onclick="setTab('skate')" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold">Skate Sharpening</button>
-        <button type="button" onclick="setTab('glove')" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold">Glove Re-Lacing</button>
-        <button type="button" onclick="setTab('team')" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold">Team / Camp Gear</button>
+    <section id="repair-info" class="scroll-mt-24 bg-[#0B192C] text-white rounded-3xl p-6 sm:p-8 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Workshop Reference</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Service &amp; Repair Info</h2>
       </div>
-      <div id="est-box" class="bg-white text-[#0B192C] rounded-2xl p-5 space-y-2"></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <button id="tab-bike" type="button" onclick="selectInfo('bike',false)" class="info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#15803D]">🚲 Bike Tune-Up / Flat</button>
+        <button id="tab-skate" type="button" onclick="selectInfo('skate',false)" class="info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#132742]">⛸️ Skate Sharpening</button>
+        <button id="tab-glove" type="button" onclick="selectInfo('glove',false)" class="info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#132742]">⚾ Glove Re-Lacing</button>
+        <button id="tab-team" type="button" onclick="selectInfo('team',false)" class="info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#132742]">🏆 Team / Camp Gear</button>
+      </div>
+      <div id="info-panel" class="bg-white text-[#0B192C] rounded-2xl p-6 space-y-5"></div>
     </section>
 
-    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DFD0] space-y-3">
-      <div class="flex justify-between items-center">
-        <h2 class="font-serif text-2xl font-bold">Kids' Bike Size &amp; Trade-In Helper</h2>
-        <span id="bike-out" class="font-bold text-[#15803D]">4'0" → 16" wheels</span>
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DFD0] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Kids’ Bike Size &amp; Trade-In Helper</h2>
+        <div class="flex justify-between items-baseline bg-[#FAF9F6] p-4 rounded-xl border border-[#E5DFD0]">
+          <label for="h-slider" class="text-xs font-bold uppercase">Child Height</label>
+          <span id="h-label" class="font-serif text-2xl font-bold">4'0" (48 in)</span>
+        </div>
+        <input id="h-slider" type="range" min="36" max="62" value="48" class="w-full accent-[#15803D]" />
+        <p class="text-xs sm:text-sm bg-[#FFFBEB] border border-amber-500/30 p-4 rounded-xl"><strong>Trade-In Program:</strong> Bring outgrown shop-purchased kids’ bikes in for credit toward the next wheel size.</p>
       </div>
-      <input id="bike-slider" type="range" min="36" max="62" value="48" class="w-full accent-[#15803D]" />
-      <p class="text-xs text-[#0B192C]/75">Bring outgrown shop-purchased kids' bikes in for credit toward the next wheel size.</p>
+      <div class="lg:col-span-5 bg-[#0B192C] text-white rounded-2xl p-6 text-center space-y-2">
+        <div class="text-xs uppercase text-amber-400 font-bold">Recommended Wheel Size</div>
+        <div id="w-badge" class="font-serif text-5xl font-bold">16"</div>
+        <div id="w-desc" class="text-sm text-[#E5DFD0]">Coaster / Hand-Brake Transition Bike (Ages 4–6)</div>
+      </div>
     </section>
   </main>
 
-  <footer class="bg-[#0B192C] text-white/80 border-t-4 border-[#15803D] mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+  <footer class="bg-[#0B192C] text-[#E5DFD0] border-t-4 border-[#15803D] py-8 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <span>605 Green Bay Rd, Wilmette, IL 60091 • (847) 251-1404 • wilmettesportshop@comcast.net</span>
-      <a href="studio.html" class="text-[11px] text-white/30 hover:text-white/70">build 1932</a>
+      <a href="studio.html" class="text-white/40 hover:text-amber-400 font-semibold">Dev Build</a>
     </div>
   </footer>
 
   <script>
-    const INFO = {
-      bike: ["Same-Day (Flats Often While You Wait)", "Rim/tire check, tube swap, brake & shifter tune. Roll the bike straight into the rear bay."],
-      skate: ["While-You-Wait or Same-Day", "Level-checked hollow grinding, radiusing, rivets, and punch cards. Bring both skates."],
-      glove: ["24–72 Hours", "Rawhide lacing for webs/palms, conditioning, and bat grips. Keep broken laces in if possible."],
-      team: ["Same-Day In-Stock / Seasonal", "Camp checklists, rosters, and league orders. Email wilmettesportshop@comcast.net."]
+    const DATA = {
+      bike: { title:"Bicycle Flat Repair & Safety Tune-Up", turnaround:"Same-Day (Flats Often While You Wait)", items:["Flat tube/tire inspection & rim strip check","Front/rear brake tension & rotor/pad alignment","Derailleur indexing, chain lube & torque check","Optional drivetrain overhaul, wheel truing & bearing repacks"], bring:"Roll the bike in as-is. Call ahead for heavy e-bikes or cargo bikes.", benchNote:"Rear service bay accessible off Wilmette Ave." },
+      skate: { title:"Hockey, Figure & Recreational Skate Sharpening", turnaround:"While-You-Wait or Same-Day Drop-Off", items:["Level-gauge checked hollow grinding (hockey, figure, rec)","Custom radiusing, blade profiling & steel replacements","Holder rivets, repairs & ice-to-inline conversions","Multi-sharpening punch cards for regular skaters"], bring:"Both skates (guards off at the bench) plus preferred hollow or skater age/level.", benchNote:"30+ years of North Shore sharpening experience." },
+      glove: { title:"Baseball & Softball Glove Re-Lacing & Conditioning", turnaround:"24–72 Hours (Game-Day Rush Checked by Phone)", items:["Full or partial rawhide re-lacing (webs, fingers, palm, heel)","Cleaning & conditioning that keeps pocket structure","Bat regripping, catcher's harness straps & helmet hardware"], bring:"Glove/mitt as-is—leaving broken laces in helps match factory tension.", benchNote:"Tan, black, and team-matched rawhide options." },
+      team: { title:"Teams, Leagues & Summer Camp Outfitters", turnaround:"Same-Day In-Stock • Scheduled Team Windows", items:["Custom uniforms, jerseys, numbering & coaches' gear","Summer camp packing checklists fitted in-store","North Shore league & school coordinator support"], bring:"Camp packing list, roster/sizes, or email wilmettesportshop@comcast.net.", benchNote:"Group pickup available at 605 Green Bay Rd." }
     };
-    function setTab(k) {
-      const [t, d] = INFO[k] || INFO.bike;
-      document.getElementById("est-box").innerHTML = `<div class="text-xs font-bold text-[#15803D] uppercase">${t}</div><p class="text-sm">${d}</p>`;
+    function selectInfo(key, scroll) {
+      const d = DATA[key] || DATA.bike;
+      document.querySelectorAll(".info-tab").forEach(b => b.className = "info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#132742] text-white");
+      document.getElementById(`tab-${key}`).className = "info-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#15803D] text-white";
+      document.getElementById("info-panel").innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DFD0]">
+          <h3 class="font-serif text-2xl font-bold">${d.title}</h3>
+          <span class="px-3 py-1.5 rounded-xl bg-[#F3F0E8] text-xs font-extrabold text-[#15803D]">${d.turnaround}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <ul class="space-y-2 text-sm">${d.items.map(x=>`<li>✓ ${x}</li>`).join("")}</ul>
+          <div class="bg-[#FAF9F6] p-4 rounded-xl border border-[#E5DFD0] space-y-2 text-sm">
+            <div class="text-xs font-bold uppercase text-[#D97706]">What To Bring In</div>
+            <p>${d.bring}</p>
+            <p class="text-xs text-[#0B192C]/70">${d.benchNote}</p>
+          </div>
+        </div>`;
+      if (scroll) document.getElementById("repair-info").scrollIntoView({ behavior:"smooth" });
     }
-    setTab("bike");
-    const sl = document.getElementById("bike-slider");
-    function upBike() {
-      const h = +sl.value, w = h <= 41 ? '12"' : h <= 48 ? '16"' : h <= 55 ? '20"' : '24"';
-      document.getElementById("bike-out").textContent = `${Math.floor(h/12)}'${h%12}" → ${w} wheels`;
+    const params = new URLSearchParams(location.search);
+    selectInfo(DATA[params.get("tab")] ? params.get("tab") : "bike", false);
+
+    const sl = document.getElementById("h-slider");
+    function upBike(){
+      const h = +sl.value, f = Math.floor(h/12), r = h%12;
+      document.getElementById("h-label").textContent = `${f}'${r}" (${h} in)`;
+      const [w,d] = h<=41?['12"',"Balance / First Pedal (Ages 2–4)"]:h<=48?['16"',"Coaster / Hand-Brake Transition (Ages 4–6)"]:h<=55?['20"',"Neighborhood & Trail Bike (Ages 6–9)"]:['24"',"Junior Multi-Speed Bike (Ages 8–12)"];
+      document.getElementById("w-badge").textContent = w; document.getElementById("w-desc").textContent = d;
     }
     sl.addEventListener("input", upBike); upBike();
+    setInterval(()=>{const ch=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));document.getElementById("chicago-clock").textContent=`${ch.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} CT`;},1000);
   </script>
 </body>
 </html>
