@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Shop Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shop-config.js"></script>
+</head>
+<body class="bg-[#0B192C] text-white min-h-screen p-4 sm:p-8">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+      <a href="index.html" class="text-xs text-white/70 hover:text-white">← Back to Storefront</a>
+      <span id="status" class="text-xs text-emerald-300"></span>
+    </div>
+
+    <form id="authForm" class="bg-[#132742] p-6 rounded-2xl border border-white/10 max-w-sm space-y-3">
+      <h1 class="font-serif text-xl font-bold">Console Access</h1>
+      <input id="passInput" type="password" required autocomplete="off" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" />
+      <button class="w-full py-2.5 rounded-xl bg-[#D97706] text-[#0B192C] font-bold text-sm">Continue</button>
+    </form>
+
+    <div id="workspace" class="hidden space-y-6">
+      <section class="bg-[#132742] p-5 rounded-2xl border border-white/10 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-amber-400">Top Video &amp; Copy</h2>
+        <input id="vidUrl" type="url" placeholder="MP4/WebM or YouTube URL" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" />
+        <input id="vidBadge" type="text" placeholder="Badge label" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" />
+        <input id="headline" type="text" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" />
+        <button id="saveMeta" type="button" class="px-4 py-2 rounded-xl bg-[#15803D] text-sm font-bold">Save &amp; Sync</button>
+      </section>
+
+      <section class="bg-[#132742] p-5 rounded-2xl border border-white/10 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-amber-400">Products (Link + Picture)</h2>
+        <form id="addProd" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <input id="pItem" required placeholder="Name" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pPrice" required type="number" step="0.01" placeholder="Price" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pUrl" required type="url" placeholder="Product link" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pImg" type="url" placeholder="Image URL" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <button class="rounded-lg bg-[#15803D] text-xs font-bold py-2">+ Add</button>
+        </form>
+        <div id="prodList" class="space-y-2"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      let state = await window.fetchShopState();
+      const status = document.getElementById("status");
+
+      document.getElementById("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("passInput").value;
+        const hash = await window.sha256Hex(entered);
+        if (hash !== window.STUDIO_PASS_HASH) return alert("Access denied");
+        document.getElementById("authForm").classList.add("hidden");
+        document.getElementById("workspace").classList.remove("hidden");
+        document.getElementById("vidUrl").value = state.videoUrl || "";
+        document.getElementById("vidBadge").value = state.videoBadge || "Shop Reel Showcase";
+        document.getElementById("headline").value = state.heroHeadline || "";
+        renderProdList();
+      });
+
+      async function sync(label) {
+        const res = await window.pushShopState(state);
+        status.textContent = res.ok ? (label || "Synced") : res.reason;
+      }
+
+      document.getElementById("saveMeta").addEventListener("click", () => {
+        state.videoUrl = document.getElementById("vidUrl").value.trim();
+        state.videoBadge = document.getElementById("vidBadge").value.trim() || "Shop Reel Showcase";
+        state.heroHeadline = document.getElementById("headline").value;
+        sync("Saved video & copy");
+      });
+
+      function renderProdList() {
+        const el = document.getElementById("prodList");
+        el.innerHTML = state.featuredProducts.map((p, i) => `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/5 p-3 rounded-xl text-xs">
+            <input value="${p.item}" onchange="updP(${i},'item',this.value)" class="sm:col-span-3 rounded px-2 py-1.5 text-[#0B192C]" />
+            <input value="${p.url || ''}" onchange="updP(${i},'url',this.value)" placeholder="Product URL" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" />
+            <input value="${p.image || ''}" onchange="updP(${i},'image',this.value)" placeholder="Picture URL" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" />
+            <button type="button" onclick="delP(${i})" class="sm:col-span-1 bg-red-600 rounded font-bold">✕</button>
+          </div>
+        `).join("");
+      }
+
+      window.updP = (i, k, v) => { state.featuredProducts[i][k] = v; sync("Updated product"); };
+      window.delP = (i) => { state.featuredProducts.splice(i, 1); renderProdList(); sync("Removed product"); };
+
+      document.getElementById("addProd").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.featuredProducts.push({
+          id: "p-" + Date.now(),
+          tag: "Shop Gear",
+          team: "Wilmette Shop",
+          item: document.getElementById("pItem").value.trim(),
+          desc: "In-stock at 605 Green Bay Rd.",
+          price: Number(document.getElementById("pPrice").value) || 0,
+          size: "OSFA",
+          sizeMode: "fixed",
+          url: document.getElementById("pUrl").value.trim(),
+          image: document.getElementById("pImg").value.trim()
+        });
+        e.target.reset();
+        renderProdList();
+        sync("Added product");
+      });
+    })();
+  </script>
+</body>
+</html>
