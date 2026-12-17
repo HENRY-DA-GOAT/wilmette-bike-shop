@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repairs &amp; Sizing | Wilmette Bicycle &amp; Sport Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#0B192C]">
+  <header class="sticky top-0 bg-[#0B192C] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <a href="index.html" class="font-bold">Wilmette Bicycle &amp; Sport Shop • 1932</a>
+    <nav class="flex gap-2 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded bg-white/10">Home</a>
+      <a href="services.html" class="px-3 py-1.5 rounded bg-[#15803D]">Repairs &amp; Sizing</a>
+      <a href="teams.html" class="px-3 py-1.5 rounded bg-white/10">Teams &amp; Dev Build</a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white p-5 rounded-xl border border-[#E5DFD0]">
+        <h2 class="font-serif text-xl font-bold">Bike Repairs &amp; Trade-Ins</h2>
+        <p class="text-sm mt-1">Same-day flats, tune-ups, and kids' bike trade-ins.</p>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-[#E5DFD0]">
+        <h2 class="font-serif text-xl font-bold">Skate Sharpening &amp; Glove Lacing</h2>
+        <p class="text-sm mt-1">30+ years sharpening hockey/figure skates plus rawhide lacing.</p>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-4">
+      <h2 class="font-serif text-2xl font-bold">Kids' Bike Size Helper</h2>
+      <div class="flex items-center justify-between">
+        <label for="hSlider" class="text-sm font-bold">Height (inches)</label>
+        <span id="hReadout" class="font-bold text-[#15803D]">48" → 16" wheels</span>
+      </div>
+      <input id="hSlider" type="range" min="36" max="62" value="48" class="w-full accent-[#15803D]" />
+    </section>
+  </main>
+
+  <script>
+    const slider = document.getElementById("hSlider");
+    const readout = document.getElementById("hReadout");
+    function updateSize() {
+      const h = Number(slider.value);
+      const wheel = h <= 41 ? '12"' : h <= 48 ? '16"' : h <= 55 ? '20"' : '24"';
+      readout.textContent = `${h}" → ${wheel} wheels`;
+    }
+    slider.addEventListener("input", updateSize);
+    updateSize();
+  </script>
+</body>
+</html>
