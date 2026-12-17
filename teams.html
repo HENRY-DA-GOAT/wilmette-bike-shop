@@ -153,119 +153,84 @@
     </div>
   </aside>
 
-  <script>
-    const DEFAULT_GEAR = [
-      ["Hooded Sweatshirt", 35],
-      ["Crew Neck T-Shirt", 18],
-      ["Sweatpants", 24],
-      ["Shorts", 18],
-      ["Striped Tube Socks", 10],
-      ["Winter Beanie", 16],
-      ["Stadium Blanket", 28]
+<script>
+  (function () {
+    const GEAR = [
+      ["Hooded Sweatshirt", 35], ["Crew Neck T-Shirt", 18], ["Sweatpants", 24],
+      ["Shorts", 18], ["Striped Tube Socks", 10], ["Winter Beanie", 16], ["Stadium Blanket", 28]
     ];
-    const SPORTS = ["All Teams","Basketball","Hockey","Baseball & Softball","Lacrosse","Schools & Camps"];
-    let state, gearPrices = DEFAULT_GEAR.map(([label,price])=>({label,price}));
-    let bag = JSON.parse(localStorage.getItem(window.SHOP_BAG_KEY) || "[]");
+    const SPORTS = ["All Teams", "Basketball", "Hockey", "Baseball & Softball", "Lacrosse", "Schools & Camps"];
+    const fallbackTeams = (window.SHOP_DEFAULT && window.SHOP_DEFAULT.teams) || [];
+    let state = typeof window.loadLocalShopState === "function" ? window.loadLocalShopState() : { defaultCheckoutUrl: "https://www.wilmettebikeandsport.com/", teams: fallbackTeams };
+    if (!Array.isArray(state.teams) || state.teams.length === 0) state.teams = fallbackTeams;
 
-    function updateClockAndStatus(){
-      const ch = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));
-      const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-      document.getElementById("chicago-clock").textContent = `${days[ch.getDay()]} ${ch.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} CT`;
-      const m = ch.getHours()*60 + ch.getMinutes(), d = ch.getDay();
-      const [o,c,lbl] = d===0?[660,960,"4:00 PM"]:d===6?[540,1020,"5:00 PM"]:[570,1080,"6:00 PM"];
-      const open = m>=o && m<c;
-      document.getElementById("live-status-text").textContent = open ? `Open Now • Closes ${lbl}` : "Closed Now";
-      document.getElementById("live-status-dot").className = `w-2 h-2 rounded-full pulse-dot ${open?"bg-emerald-400":"bg-amber-400"}`;
-    }
-    function toggleBag(open){
-      document.getElementById("bag-backdrop").classList.toggle("hidden",!open);
-      document.getElementById("bag-drawer").classList.toggle("translate-x-full",!open);
-    }
-    function renderBag(){
-      const sub = bag.reduce((s,x)=>s+x.price*x.qty,0), tax = sub*(window.WILMETTE_TAX_RATE||0.1025);
-      document.getElementById("bag-count").textContent = bag.reduce((s,x)=>s+x.qty,0);
-      document.getElementById("bag-items").innerHTML = bag.length
-        ? bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between gap-2"><div><div class="text-[10px] font-bold text-[#15803D] uppercase">${x.team||""}</div><div class="font-bold">${x.item}</div><div class="text-xs">${x.size} × ${x.qty}</div><div class="flex gap-2 mt-2"><button onclick="chgBag(${i},-1)" class="px-2 py-0.5 border rounded font-bold">−</button><span class="font-bold">${x.qty}</span><button onclick="chgBag(${i},1)" class="px-2 py-0.5 border rounded font-bold">+</button></div></div><div class="font-extrabold">$${(x.price*x.qty).toFixed(2)}</div></div>`).join("")
-        : '<p class="text-xs text-[#0B192C]/60">Your bag is empty.</p>';
-      document.getElementById("bag-sub").textContent = `$${sub.toFixed(2)}`;
-      document.getElementById("bag-tax").textContent = `$${tax.toFixed(2)}`;
-      document.getElementById("bag-total").textContent = `$${(sub+tax).toFixed(2)}`;
-      if (bag.length && bag[bag.length-1].url) document.getElementById("bag-checkout").href = bag[bag.length-1].url;
-    }
-    function chgBag(i,d){ bag[i].qty+=d; if(bag[i].qty<=0)bag.splice(i,1); localStorage.setItem(window.SHOP_BAG_KEY,JSON.stringify(bag)); renderBag(); }
+    const sportSel = document.getElementById("sport-select");
+    const teamSel = document.getElementById("team-select");
+    const countEl = document.getElementById("team-count");
+    if (countEl) countEl.textContent = `${state.teams.length} Stores`;
+    if (sportSel) sportSel.innerHTML = SPORTS.map(s => `<option value="${s}">${s}</option>`).join("");
 
-    function renderPricing(){
-      document.getElementById("pricing-table").innerHTML = gearPrices.map(g=>`
-        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E5DFD0]">
-          <span class="font-semibold">${g.label}</span>
-          <span class="font-extrabold text-[#15803D]">$${Number(g.price).toFixed(2)}</span>
-        </div>`).join("");
+    function fillTeams(preferredId) {
+      const sp = sportSel ? sportSel.value : "All Teams";
+      const rows = sp === "All Teams" ? state.teams : state.teams.filter(t => t.sport === sp);
+      const list = rows.length ? rows : state.teams;
+      teamSel.innerHTML = list.map(t => `<option value="${t.id}">${t.name} (${t.sport})</option>`).join("");
+      if (preferredId && list.some(t => t.id === preferredId)) teamSel.value = preferredId;
+      renderCard();
     }
-    function fillTeams(preferredId=null){
-      const sp = document.getElementById("sport-select").value;
-      const list = sp==="All Teams" ? state.teams : state.teams.filter(t=>t.sport===sp);
-      const sel = document.getElementById("team-select");
-      const rows = list.length ? list : state.teams;
-      sel.innerHTML = rows.map(t=>`<option value="${t.id}">${t.name} (${t.sport})</option>`).join("");
-      if (preferredId && rows.some(t=>t.id===preferredId)) sel.value = preferredId;
-      renderTeamCard();
-    }
-    function jumpToTeam(id){
-      document.getElementById("sport-select").value = "All Teams";
-      fillTeams(id);
-      document.getElementById("team-select").scrollIntoView({behavior:"smooth",block:"center"});
-    }
-    function renderDirectory(){
-      const q = (document.getElementById("team-filter-search").value||"").trim().toLowerCase();
-      const sp = document.getElementById("sport-select").value;
-      const rows = state.teams.filter(t=>(sp==="All Teams"||t.sport===sp)&&(!q||t.name.toLowerCase().includes(q)||t.sport.toLowerCase().includes(q)));
-      document.getElementById("team-directory").innerHTML = rows.map(t=>`
-        <button type="button" onclick="jumpToTeam('${t.id}')" class="text-left p-3 rounded-xl bg-[#FAF9F6] hover:bg-[#F3F0E8] border border-[#E5DFD0] transition">
-          <div class="text-[10px] font-bold uppercase text-[#15803D]">${t.sport}</div>
-          <div class="font-bold text-xs sm:text-sm text-[#0B192C] truncate">${t.name}</div>
-        </button>`).join("");
-    }
-    function renderTeamCard(){
-      const t = state.teams.find(x=>x.id===document.getElementById("team-select").value) || state.teams[0];
-      if (!t) return;
-      document.getElementById("team-card").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-[#0B192C] text-amber-400 text-xs font-bold">${t.sport}</span><span id="t-price" class="font-extrabold text-[#15803D]">$${Number(gearPrices[0].price).toFixed(2)}</span></div>
-          <span class="text-xs font-mono text-[#0B192C]/65 truncate max-w-xs">${t.url||state.defaultCheckoutUrl}</span>
+
+    function renderCard() {
+      const t = state.teams.find(x => x.id === teamSel.value) || state.teams[0];
+      const card = document.getElementById("team-card");
+      if (!t || !card) return;
+      const url = (t.url || state.defaultCheckoutUrl || "https://www.wilmettebikeandsport.com/").replace(/"/g, "&quot;");
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#0B192C] text-amber-400 text-xs font-bold">${t.sport}</span>
+          <span id="t-price" class="font-extrabold text-[#15803D]">$35.00</span>
         </div>
         <h3 class="font-serif text-2xl font-bold">${t.name}</h3>
-        <p class="text-sm text-[#0B192C]/80">${t.note||"North Shore team & spirit wear store."}</p>
+        <p class="text-sm text-[#0B192C]/80">${t.note || "North Shore team & spirit wear store."}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <select id="t-gear" onchange="document.getElementById('t-price').textContent='$'+Number(this.selectedOptions[0].dataset.p).toFixed(2)" class="rounded-xl border bg-white px-3 py-2.5 text-sm font-semibold">
-            ${gearPrices.map(g=>`<option value="${g.label}" data-p="${g.price}">${g.label} ($${Number(g.price).toFixed(0)})</option>`).join("")}
+          <select id="t-gear" class="rounded-xl border bg-white px-3 py-2.5 text-sm font-semibold">
+            ${GEAR.map(([n, p]) => `<option value="${n}" data-p="${p}">${n} ($${p})</option>`).join("")}
           </select>
           <select id="t-size" class="rounded-xl border bg-white px-3 py-2.5 text-sm font-semibold">
-            <option>Youth YS</option><option>Youth YM</option><option>Youth YL</option><option selected>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option>
+            <option>Youth YS</option><option>Youth YM</option><option>Youth YL</option>
+            <option selected>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option>
           </select>
         </div>
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <button type="button" onclick="addTeam('${t.name.replace(/'/g,"\\'")}','${(t.url||state.defaultCheckoutUrl).replace(/'/g,"\\'")}')" class="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#116631] text-white text-sm font-bold">+ Add to Bag</button>
-          <a href="${t.url||state.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#0B192C] hover:bg-[#132742] text-amber-400 text-sm font-bold">Open Live Team Store →</a>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#0B192C] text-amber-400 text-sm font-bold">Open Live Team Store →</a>
         </div>`;
-    }
-    function addTeam(team,url){
-      const g=document.getElementById("t-gear"), s=document.getElementById("t-size").value;
-      const id=team+g.value+s, f=bag.find(x=>x.id===id);
-      if(f)f.qty+=1; else bag.push({id,team,item:g.value,size:s,price:Number(g.selectedOptions[0].dataset.p),qty:1,url});
-      localStorage.setItem(window.SHOP_BAG_KEY,JSON.stringify(bag)); renderBag(); toggleBag(true);
+      document.getElementById("t-gear").addEventListener("change", function () {
+        document.getElementById("t-price").textContent = "$" + Number(this.selectedOptions[0].dataset.p).toFixed(2);
+      });
     }
 
-    (async()=>{
-      updateClockAndStatus(); setInterval(updateClockAndStatus,30000); renderBag();
-      state = await window.fetchShopState();
-      if (Array.isArray(state.gearPrices) && state.gearPrices.length) gearPrices = state.gearPrices;
-      document.getElementById("team-count").textContent = `${state.teams.length} Stores`;
-      const sf = document.getElementById("sport-select");
-      sf.innerHTML = SPORTS.map(s=>`<option>${s}</option>`).join("");
-      sf.addEventListener("change",()=>{fillTeams();renderDirectory();});
-      document.getElementById("team-select").addEventListener("change",renderTeamCard);
-      renderPricing(); fillTeams(); renderDirectory();
-    })();
-  </script>
+    window.renderDirectory = function () {
+      const dir = document.getElementById("team-directory");
+      if (!dir) return;
+      const q = (document.getElementById("team-filter-search")?.value || "").trim().toLowerCase();
+      const sp = sportSel ? sportSel.value : "All Teams";
+      const rows = state.teams.filter(t => (sp === "All Teams" || t.sport === sp) && (!q || t.name.toLowerCase().includes(q) || t.sport.toLowerCase().includes(q)));
+      dir.innerHTML = rows.map(t => `
+        <button type="button" data-jump="${t.id}" class="text-left p-3 rounded-xl bg-[#FAF9F6] hover:bg-[#F3F0E8] border border-[#E5DFD0]">
+          <div class="text-[10px] font-bold uppercase text-[#15803D]">${t.sport}</div>
+          <div class="font-bold text-xs sm:text-sm text-[#0B192C] truncate">${t.name}</div>
+        </button>`).join("");
+      dir.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => {
+        if (sportSel) sportSel.value = "All Teams";
+        fillTeams(btn.dataset.jump);
+        teamSel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }));
+    };
+
+    sportSel?.addEventListener("change", () => { fillTeams(); window.renderDirectory(); });
+    teamSel?.addEventListener("change", renderCard);
+    fillTeams();
+    window.renderDirectory();
+  })();
+</script>
 </body>
 </html>
