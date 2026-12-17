@@ -28,10 +28,10 @@
       </div>
     </section>
 
-    <section class="bg-[#0B192C] text-white p-6 rounded-2xl space-y-4">
-      <div class="flex items-center justify-between">
+    <section id="dev-build" class="bg-[#0B192C] text-white p-6 rounded-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-serif text-xl font-bold text-amber-400">Dev Build (Passcode: wilmette1932)</h2>
-        <button id="exportBtn" type="button" class="hidden px-3 py-1.5 rounded bg-[#15803D] text-xs font-bold">Copy shop-data.js</button>
+        <span id="syncStatus" class="text-xs text-emerald-300"></span>
       </div>
 
       <form id="unlockForm" class="flex gap-2 max-w-sm">
@@ -45,7 +45,7 @@
           <input id="pPrice" required type="number" step="0.01" placeholder="Price" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
           <input id="pUrl" required type="url" placeholder="https://... product link" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
           <input id="pImg" type="url" placeholder="https://... image URL" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
-          <button class="sm:col-span-4 py-2 rounded-lg bg-[#15803D] text-white text-sm font-bold">+ Add Product</button>
+          <button class="sm:col-span-4 py-2 rounded-lg bg-[#15803D] text-white text-sm font-bold">+ Add Product &amp; Sync npoint</button>
         </form>
         <div id="productEditorList" class="space-y-2"></div>
       </div>
@@ -53,66 +53,66 @@
   </main>
 
   <script>
-    let state = window.loadShopState();
-    const teamSelect = document.getElementById("teamSelect");
-    const teamLink = document.getElementById("teamLink");
+    (async () => {
+      let state = await window.loadShopStateRemote();
+      const teamSelect = document.getElementById("teamSelect");
+      const teamLink = document.getElementById("teamLink");
+      const syncStatus = document.getElementById("syncStatus");
 
-    function renderTeams() {
-      teamSelect.innerHTML = state.teams.map((t, i) => `<option value="${i}">${t.name} (${t.sport})</option>`).join("");
-      syncTeamLink();
-    }
-    function syncTeamLink() {
-      const t = state.teams[Number(teamSelect.value)] || state.teams[0];
-      if (t) teamLink.href = t.url || state.checkoutUrl;
-    }
-    teamSelect.addEventListener("change", syncTeamLink);
-    renderTeams();
+      function renderTeams() {
+        teamSelect.innerHTML = state.teams.map((t, i) => `<option value="${i}">${t.name} (${t.sport})</option>`).join("");
+        syncTeamLink();
+      }
+      function syncTeamLink() {
+        const t = state.teams[Number(teamSelect.value)] || state.teams[0];
+        if (t) teamLink.href = t.url || state.checkoutUrl;
+      }
+      teamSelect.addEventListener("change", syncTeamLink);
+      renderTeams();
 
-    document.getElementById("unlockForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (document.getElementById("passInput").value.trim() !== "wilmette1932") return alert("Wrong passcode");
-      document.getElementById("unlockForm").classList.add("hidden");
-      document.getElementById("devEditor").classList.remove("hidden");
-      document.getElementById("exportBtn").classList.remove("hidden");
-      renderProductEditor();
-    });
+      async function saveAndReport(msg) {
+        const res = await window.saveShopStateRemote(state);
+        syncStatus.textContent = res.ok ? (msg || "Saved to npoint") : `Saved locally (${res.reason})`;
+      }
 
-    function renderProductEditor() {
-      const list = document.getElementById("productEditorList");
-      list.innerHTML = state.products.map((p, i) => `
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/10 p-3 rounded-lg text-xs">
-          <input value="${p.name}" onchange="editProd(${i},'name',this.value)" class="sm:col-span-3 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Name" />
-          <input value="${p.url || ''}" onchange="editProd(${i},'url',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Product link URL" />
-          <input value="${p.image || ''}" onchange="editProd(${i},'image',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Picture URL" />
-          <button type="button" onclick="delProd(${i})" class="sm:col-span-1 bg-red-600 text-white rounded font-bold">✕</button>
-        </div>
-      `).join("");
-    }
-
-    window.editProd = (i, k, v) => { state.products[i][k] = v; window.saveShopState(state); };
-    window.delProd = (i) => { state.products.splice(i, 1); window.saveShopState(state); renderProductEditor(); };
-
-    document.getElementById("addProdForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.products.push({
-        id: "p-" + Date.now(),
-        tag: "Shop Gear",
-        name: document.getElementById("pName").value.trim(),
-        price: Number(document.getElementById("pPrice").value) || 0,
-        url: document.getElementById("pUrl").value.trim(),
-        image: document.getElementById("pImg").value.trim()
+      document.getElementById("unlockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (document.getElementById("passInput").value.trim() !== "wilmette1932") return alert("Wrong passcode");
+        document.getElementById("unlockForm").classList.add("hidden");
+        document.getElementById("devEditor").classList.remove("hidden");
+        renderProductEditor();
       });
-      window.saveShopState(state);
-      e.target.reset();
-      renderProductEditor();
-    });
 
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const code = `window.SHOP_DEFAULT = ${JSON.stringify(state, null, 2)};\n` +
-        window.loadShopState.toString() + ";\n" + window.saveShopState.toString() + ";";
-      navigator.clipboard?.writeText(code);
-      alert("Copied shop-data.js — paste it into GitHub so all devices see your links and photos.");
-    });
+      function renderProductEditor() {
+        const list = document.getElementById("productEditorList");
+        list.innerHTML = state.products.map((p, i) => `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/10 p-3 rounded-lg text-xs">
+            <input value="${p.name}" onchange="editProd(${i},'name',this.value)" class="sm:col-span-3 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Name" />
+            <input value="${p.url || ''}" onchange="editProd(${i},'url',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Product link URL" />
+            <input value="${p.image || ''}" onchange="editProd(${i},'image',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Picture URL" />
+            <button type="button" onclick="delProd(${i})" class="sm:col-span-1 bg-red-600 text-white rounded font-bold">✕</button>
+          </div>
+        `).join("");
+      }
+
+      window.editProd = (i, k, v) => { state.products[i][k] = v; saveAndReport("Updated & synced"); };
+      window.delProd = (i) => { state.products.splice(i, 1); renderProductEditor(); saveAndReport("Removed & synced"); };
+
+      document.getElementById("addProdForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.products.push({
+          id: "p-" + Date.now(),
+          tag: "Shop Gear",
+          name: document.getElementById("pName").value.trim(),
+          price: Number(document.getElementById("pPrice").value) || 0,
+          url: document.getElementById("pUrl").value.trim(),
+          image: document.getElementById("pImg").value.trim()
+        });
+        e.target.reset();
+        renderProductEditor();
+        await saveAndReport("Added & synced to npoint");
+      });
+    })();
   </script>
 </body>
 </html>
