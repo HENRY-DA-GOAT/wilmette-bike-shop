@@ -1,3 +1,5 @@
+window.NPOINT_URL = "https://api.npoint.io/YOUR_NPOINT_ID";
+
 window.SHOP_DEFAULT = {
   checkoutUrl: "https://www.wilmettebikeandsport.com/",
   taxRate: 0.1025,
@@ -37,4 +39,41 @@ window.loadShopState = function () {
 
 window.saveShopState = function (nextState) {
   localStorage.setItem("wilmette_shop_v3", JSON.stringify(nextState));
+};
+
+window.loadShopStateRemote = async function () {
+  const localState = window.loadShopState();
+  if (!window.NPOINT_URL || window.NPOINT_URL.includes("YOUR_NPOINT_ID")) return localState;
+  try {
+    const res = await fetch(window.NPOINT_URL, { cache: "no-store" });
+    if (!res.ok) return localState;
+    const remote = await res.json();
+    const merged = {
+      ...window.SHOP_DEFAULT,
+      ...localState,
+      ...(remote && typeof remote === "object" ? remote : {})
+    };
+    window.saveShopState(merged);
+    return merged;
+  } catch {
+    return localState;
+  }
+};
+
+window.saveShopStateRemote = async function (nextState) {
+  window.saveShopState(nextState);
+  if (!window.NPOINT_URL || window.NPOINT_URL.includes("YOUR_NPOINT_ID")) {
+    return { ok: false, reason: "Set NPOINT_URL in shop-data.js first." };
+  }
+  try {
+    const res = await fetch(window.NPOINT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nextState)
+    });
+    if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: err.message };
+  }
 };
