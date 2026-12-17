@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teams &amp; Dev Build | Wilmette Bicycle &amp; Sport Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shop-data.js"></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#0B192C]">
+  <header class="sticky top-0 bg-[#0B192C] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <a href="index.html" class="font-bold">Wilmette Bicycle &amp; Sport Shop • 1932</a>
+    <nav class="flex gap-2 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded bg-white/10">Home</a>
+      <a href="services.html" class="px-3 py-1.5 rounded bg-white/10">Repairs &amp; Sizing</a>
+      <a href="teams.html" class="px-3 py-1.5 rounded bg-[#15803D]">Teams &amp; Dev Build</a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
+    <section class="bg-white p-6 rounded-2xl border border-[#E5DFD0] space-y-4">
+      <h1 class="font-serif text-2xl font-bold">Team Stores</h1>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <select id="teamSelect" class="flex-1 rounded-xl border border-[#E5DFD0] px-3 py-2.5 text-sm font-bold"></select>
+        <a id="teamLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#0B192C] text-amber-400 text-sm font-bold text-center">
+          Open Team Store →
+        </a>
+      </div>
+    </section>
+
+    <section class="bg-[#0B192C] text-white p-6 rounded-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-xl font-bold text-amber-400">Dev Build (Passcode: wilmette1932)</h2>
+        <button id="exportBtn" type="button" class="hidden px-3 py-1.5 rounded bg-[#15803D] text-xs font-bold">Copy shop-data.js</button>
+      </div>
+
+      <form id="unlockForm" class="flex gap-2 max-w-sm">
+        <input id="passInput" type="password" placeholder="Enter wilmette1932" class="flex-1 rounded-lg px-3 py-2 text-sm text-[#0B192C]" />
+        <button class="px-4 py-2 rounded-lg bg-[#D97706] text-[#0B192C] text-sm font-bold">Unlock</button>
+      </form>
+
+      <div id="devEditor" class="hidden space-y-4">
+        <form id="addProdForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-white/5 p-4 rounded-xl">
+          <input id="pName" required placeholder="Product name" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
+          <input id="pPrice" required type="number" step="0.01" placeholder="Price" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
+          <input id="pUrl" required type="url" placeholder="https://... product link" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
+          <input id="pImg" type="url" placeholder="https://... image URL" class="rounded px-3 py-2 text-sm text-[#0B192C]" />
+          <button class="sm:col-span-4 py-2 rounded-lg bg-[#15803D] text-white text-sm font-bold">+ Add Product</button>
+        </form>
+        <div id="productEditorList" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let state = window.loadShopState();
+    const teamSelect = document.getElementById("teamSelect");
+    const teamLink = document.getElementById("teamLink");
+
+    function renderTeams() {
+      teamSelect.innerHTML = state.teams.map((t, i) => `<option value="${i}">${t.name} (${t.sport})</option>`).join("");
+      syncTeamLink();
+    }
+    function syncTeamLink() {
+      const t = state.teams[Number(teamSelect.value)] || state.teams[0];
+      if (t) teamLink.href = t.url || state.checkoutUrl;
+    }
+    teamSelect.addEventListener("change", syncTeamLink);
+    renderTeams();
+
+    document.getElementById("unlockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("passInput").value.trim() !== "wilmette1932") return alert("Wrong passcode");
+      document.getElementById("unlockForm").classList.add("hidden");
+      document.getElementById("devEditor").classList.remove("hidden");
+      document.getElementById("exportBtn").classList.remove("hidden");
+      renderProductEditor();
+    });
+
+    function renderProductEditor() {
+      const list = document.getElementById("productEditorList");
+      list.innerHTML = state.products.map((p, i) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/10 p-3 rounded-lg text-xs">
+          <input value="${p.name}" onchange="editProd(${i},'name',this.value)" class="sm:col-span-3 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Name" />
+          <input value="${p.url || ''}" onchange="editProd(${i},'url',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Product link URL" />
+          <input value="${p.image || ''}" onchange="editProd(${i},'image',this.value)" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]" placeholder="Picture URL" />
+          <button type="button" onclick="delProd(${i})" class="sm:col-span-1 bg-red-600 text-white rounded font-bold">✕</button>
+        </div>
+      `).join("");
+    }
+
+    window.editProd = (i, k, v) => { state.products[i][k] = v; window.saveShopState(state); };
+    window.delProd = (i) => { state.products.splice(i, 1); window.saveShopState(state); renderProductEditor(); };
+
+    document.getElementById("addProdForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.products.push({
+        id: "p-" + Date.now(),
+        tag: "Shop Gear",
+        name: document.getElementById("pName").value.trim(),
+        price: Number(document.getElementById("pPrice").value) || 0,
+        url: document.getElementById("pUrl").value.trim(),
+        image: document.getElementById("pImg").value.trim()
+      });
+      window.saveShopState(state);
+      e.target.reset();
+      renderProductEditor();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const code = `window.SHOP_DEFAULT = ${JSON.stringify(state, null, 2)};\n` +
+        window.loadShopState.toString() + ";\n" + window.saveShopState.toString() + ";";
+      navigator.clipboard?.writeText(code);
+      alert("Copied shop-data.js — paste it into GitHub so all devices see your links and photos.");
+    });
+  </script>
+</body>
+</html>
