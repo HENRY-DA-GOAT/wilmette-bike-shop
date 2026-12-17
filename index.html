@@ -2,135 +2,191 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wilmette Bicycle &amp; Sport Shop | Est. 1932</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wilmette Bicycle &amp; Sport Shop | North Shore Sports HQ Since 1932</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="shop-config.js"></script>
+  <style>
+    body { background:#FAF9F6; color:#0B192C; }
+    .heritage-stripe { background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.03),rgba(255,255,255,.03) 10px,transparent 10px,transparent 20px); }
+    @keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(1.25)} }
+    .pulse-dot { animation:pulseDot 2s infinite ease-in-out; }
+  </style>
 </head>
-<body class="bg-[#FAF9F6] text-[#0B192C]">
-  <header class="sticky top-0 z-40 bg-[#0B192C] text-white border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="font-bold text-sm sm:text-base">Wilmette Bicycle &amp; Sport Shop • 1932</a>
+<body class="antialiased">
+  <header class="sticky top-0 z-40 bg-[#0B192C] text-white shadow-lg border-b border-white/10">
+    <div class="bg-[#132742] text-[11px] sm:text-xs text-[#E5DFD0] px-3 py-1.5 border-b border-white/10">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>605 Green Bay Rd • <strong class="text-white">Rear Parking Lot off Wilmette Ave</strong></span>
+        <span id="chicago-clock" class="font-mono text-amber-400">Wilmette, IL (CT)</span>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
+        <a href="index.html" class="font-bold text-sm sm:text-base text-white hover:text-amber-400 transition block truncate">Wilmette Bicycle &amp; Sport Shop</a>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-500">Est. 1932</span>
+          <span id="live-status-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10">
+            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+            <span id="live-status-text">Checking...</span>
+          </span>
+        </div>
+      </div>
       <nav aria-label="Primary Pages" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
         <a href="index.html" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white">Home</a>
-        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Services &amp; Sizing</a>
+        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Services &amp; Info</a>
         <a href="teams.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Team Stores</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <span id="live-status" class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-amber-300">Checking CT...</span>
-        <a href="tel:+18472511404" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-xs font-bold">Call</a>
-        <button type="button" onclick="toggleBag(true)" class="px-3 py-1.5 rounded-lg bg-[#D97706] text-[#0B192C] text-xs font-bold">
-          Bag (<span id="bag-count">0</span>)
-        </button>
+      <div class="flex items-center gap-1.5">
+        <a href="https://maps.google.com/?q=605+Green+Bay+Rd+Wilmette+IL" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">Directions</a>
+        <a href="tel:+18472511404" class="px-3 py-2 rounded-xl bg-[#15803D] hover:bg-[#116631] text-xs font-bold">Call (847) 251-1404</a>
+        <button type="button" onclick="toggleBag(true)" class="px-3 py-2 rounded-xl bg-[#D97706] hover:bg-[#F59E0B] text-[#0B192C] text-xs font-extrabold">Bag (<span id="bag-count">0</span>)</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10 space-y-12">
-    <section class="bg-[#0B192C] text-white rounded-3xl p-6 sm:p-10 border-b-4 border-[#D97706] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <h1 id="hero-headline" class="font-serif text-3xl sm:text-5xl font-bold">The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span></h1>
-        <p id="hero-subcopy" class="text-white/85 text-sm sm:text-base">605 Green Bay Rd, Wilmette, IL • Rear parking lot off Wilmette Ave • (847) 251-1404</p>
-        <div class="flex flex-wrap gap-2.5 pt-2">
-          <a href="services.html#repair-estimator" class="px-4 py-2.5 rounded-xl bg-[#D97706] text-[#0B192C] text-sm font-bold">Repair Estimator</a>
-          <a href="teams.html" class="px-4 py-2.5 rounded-xl bg-white/10 text-white text-sm font-semibold">20-Team Stores</a>
+  <main>
+    <section class="bg-[#0B192C] text-white heritage-stripe border-b-4 border-[#D97706] py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#132742] border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+            Steps Off The Green Bay Trail • Wilmette, IL
+          </div>
+          <h1 id="hero-headline" class="font-serif text-3xl sm:text-5xl font-bold leading-tight">The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span></h1>
+          <p id="hero-subcopy" class="text-base sm:text-lg text-[#E5DFD0]/90 leading-relaxed">Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting—no appointment required.</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="services.html?tab=bike#repair-info" class="px-3.5 py-2 rounded-full bg-[#15803D] text-white text-xs sm:text-sm font-semibold">🚲 Bikes &amp; Info</a>
+            <a href="services.html?tab=skate#repair-info" class="px-3.5 py-2 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold">⛸️ Skate Info</a>
+            <a href="services.html?tab=glove#repair-info" class="px-3.5 py-2 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold">⚾ Glove Info</a>
+            <a href="teams.html" class="px-3.5 py-2 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold">🏆 20 Team Stores</a>
+          </div>
         </div>
-      </div>
-      <div id="reel-box" class="lg:col-span-5 aspect-[4/5] rounded-2xl bg-[#132742] border border-amber-500/30 overflow-hidden flex items-center justify-center p-6 text-center">
-        <div>
-          <div id="reel-badge" class="text-xs uppercase tracking-wider text-amber-400 font-bold">Shop Reel Showcase</div>
-          <p class="font-serif text-xl font-bold mt-2">Inside 605 Green Bay Rd</p>
-          <p class="text-xs text-white/75 mt-1">Drop a video URL in the console to play it here.</p>
+        <div class="lg:col-span-5">
+          <div id="reel-frame" class="aspect-[4/5] rounded-2xl bg-[#132742] border border-amber-500/30 overflow-hidden flex flex-col justify-between p-5 shadow-2xl">
+            <div class="flex justify-between items-center">
+              <span id="reel-badge" class="px-2.5 py-1 rounded-full bg-black/50 text-[11px] font-bold uppercase text-white">Shop Reel Showcase</span>
+              <span class="text-[11px] font-mono text-amber-400">9:16 / 4K READY</span>
+            </div>
+            <div id="reel-body" class="my-auto text-center space-y-2">
+              <div class="w-20 h-20 mx-auto rounded-full bg-[#0B192C] border-2 border-amber-500 flex flex-col items-center justify-center">
+                <span class="text-[10px] text-amber-400 uppercase font-bold">Est.</span>
+                <span class="font-serif text-xl font-bold">1932</span>
+              </div>
+              <p class="font-serif text-lg font-bold">Inside 605 Green Bay Rd</p>
+              <p class="text-xs text-[#E5DFD0]/80">Repair stands, skate sharpening &amp; glove lacing benches.</p>
+            </div>
+            <div class="bg-black/55 rounded-xl p-3 text-xs flex justify-between items-center">
+              <span>Rear lot off Wilmette Ave</span>
+              <a href="tel:+18472511404" class="px-2.5 py-1 rounded bg-[#15803D] font-bold">(847) 251-1404</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="font-serif text-2xl sm:text-3xl font-bold">Featured Shop Gear</h2>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Featured Shop Gear</h2>
+        <button type="button" onclick="toggleBag(true)" class="text-xs sm:text-sm font-bold text-[#15803D] hover:underline">Open Bag &amp; Tax →</button>
+      </div>
       <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
-    <section class="bg-[#0B192C] text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <h3 class="font-serif text-xl font-bold">Rear Parking Lot Off Wilmette Ave</h3>
-        <p class="text-sm text-white/80">Easy drop-off for bikes, skates, and team gear steps from the Green Bay Trail.</p>
+    <section class="bg-[#F3F0E8] border-t border-[#E5DFD0] py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-[#E5DFD0]"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm italic mt-2">“Fast flat repair right off the Green Bay Trail with honest mechanics.”</p><div class="text-xs font-bold mt-3">— Wilmette Cyclist</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-[#E5DFD0]"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm italic mt-2">“30+ years of skate sharpening experience shows every time we hit the ice.”</p><div class="text-xs font-bold mt-3">— North Shore Hockey Family</div></div>
+          <div class="bg-white rounded-2xl p-5 border border-[#E5DFD0]"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm italic mt-2">“Great kids’ bike trade-in program and pro rawhide glove re-lacing.”</p><div class="text-xs font-bold mt-3">— Winnetka Baseball Parent</div></div>
+        </div>
+        <div class="bg-[#0B192C] text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div><h3 class="font-serif text-2xl font-bold">Rear Parking Lot Off Wilmette Ave</h3><p class="text-sm text-[#E5DFD0]/85 mt-1">Pull straight into our rear customer lot steps from the Green Bay Trail for easy bike and gear drop-off.</p></div>
+          <a href="https://maps.google.com/?q=605+Green+Bay+Rd+Wilmette+IL" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#D97706] text-[#0B192C] font-bold text-sm text-center">Open in Maps</a>
+        </div>
       </div>
-      <a href="https://maps.google.com/?q=605+Green+Bay+Rd+Wilmette+IL" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#D97706] text-[#0B192C] text-sm font-bold text-center">Directions</a>
     </section>
   </main>
 
-  <footer class="bg-[#0B192C] text-white/80 border-t-4 border-[#15803D] mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+  <footer class="bg-[#0B192C] text-[#E5DFD0] border-t-4 border-[#15803D] py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <span>605 Green Bay Rd, Wilmette, IL 60091 • (847) 251-1404 • wilmettesportshop@comcast.net</span>
-      <a href="studio.html" class="text-[11px] text-white/30 hover:text-white/70">build 1932</a>
+      <a href="studio.html" class="text-white/40 hover:text-amber-400 font-semibold">Dev Build</a>
     </div>
   </footer>
 
-  <aside id="bag-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-white text-[#0B192C] shadow-2xl translate-x-full transition-transform flex flex-col">
-    <div class="bg-[#0B192C] text-white px-4 py-4 flex items-center justify-between">
-      <span class="font-serif font-bold">Shopping Bag</span>
-      <button type="button" onclick="toggleBag(false)" class="px-2 py-1 rounded bg-white/10 text-xs">✕</button>
-    </div>
-    <div id="bag-items" class="flex-1 overflow-y-auto p-4 space-y-2 text-sm"></div>
-    <div class="p-4 bg-[#F3F0E8] border-t space-y-2 text-sm">
+  <div id="bag-backdrop" onclick="toggleBag(false)" class="fixed inset-0 z-50 bg-black/60 hidden"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-[#0B192C] shadow-2xl translate-x-full transition-transform flex flex-col">
+    <div class="bg-[#0B192C] text-white px-5 py-4 flex justify-between items-center"><h2 class="font-serif text-lg font-bold">Your Shop &amp; Team Bag</h2><button type="button" onclick="toggleBag(false)" class="px-2.5 py-1 rounded bg-white/10 text-xs">✕</button></div>
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
+    <div class="p-5 bg-[#F3F0E8] border-t space-y-2 text-sm">
       <div class="flex justify-between"><span>Subtotal</span><span id="bag-sub">$0.00</span></div>
       <div class="flex justify-between"><span>Wilmette Tax (10.25%)</span><span id="bag-tax">$0.00</span></div>
-      <div class="flex justify-between font-extrabold"><span>Total</span><span id="bag-total">$0.00</span></div>
-      <a id="bag-checkout" href="https://www.wilmettebikeandsport.com/" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-xl bg-[#15803D] text-white font-bold">Proceed to Checkout →</a>
+      <div class="flex justify-between font-extrabold text-base border-t pt-2"><span>Estimated Total</span><span id="bag-total" class="text-[#15803D]">$0.00</span></div>
+      <a id="bag-checkout" href="https://www.wilmettebikeandsport.com/" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl bg-[#15803D] text-white font-bold">Proceed to Official Checkout →</a>
     </div>
   </aside>
 
   <script>
     let bag = JSON.parse(localStorage.getItem(window.SHOP_BAG_KEY) || "[]");
-    function updateStatus() {
-      const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
-      const m = d.getHours() * 60 + d.getMinutes(), day = d.getDay();
-      const [o, c] = day === 0 ? [660, 960] : day === 6 ? [540, 1020] : [570, 1080];
-      document.getElementById("live-status").textContent = (m >= o && m < c) ? "Open Now (CT)" : "Closed Now (CT)";
+    function updateClockAndStatus() {
+      const now = new Date();
+      const ch = new Date(now.toLocaleString("en-US", { timeZone: "America/Chicago" }));
+      const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      document.getElementById("chicago-clock").textContent = `${days[ch.getDay()]} ${ch.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} CT`;
+      const m = ch.getHours()*60 + ch.getMinutes(), d = ch.getDay();
+      const [o,c,lbl] = d===0?[660,960,"4:00 PM"]:d===6?[540,1020,"5:00 PM"]:[570,1080,"6:00 PM"];
+      const open = m>=o && m<c;
+      document.getElementById("live-status-text").textContent = open ? `Open Now • Closes ${lbl}` : "Closed Now";
+      document.getElementById("live-status-dot").className = `w-2 h-2 rounded-full pulse-dot ${open?"bg-emerald-400":"bg-amber-400"}`;
     }
-    function toggleBag(open) { document.getElementById("bag-drawer").classList.toggle("translate-x-full", !open); }
-    function addItem(p) {
+    function toggleBag(open) {
+      document.getElementById("bag-backdrop").classList.toggle("hidden", !open);
+      document.getElementById("bag-drawer").classList.toggle("translate-x-full", !open);
+    }
+    function addToBag(p) {
       const f = bag.find(x => x.id === p.id);
       if (f) f.qty += 1; else bag.push({ ...p, qty: 1 });
       localStorage.setItem(window.SHOP_BAG_KEY, JSON.stringify(bag));
       renderBag(); toggleBag(true);
     }
+    function changeQty(i, d) {
+      bag[i].qty += d; if (bag[i].qty <= 0) bag.splice(i, 1);
+      localStorage.setItem(window.SHOP_BAG_KEY, JSON.stringify(bag)); renderBag();
+    }
     function renderBag() {
-      const sub = bag.reduce((s, x) => s + x.price * x.qty, 0);
-      const tax = sub * (window.WILMETTE_TAX_RATE || 0.1025);
-      document.getElementById("bag-count").textContent = bag.reduce((s, x) => s + x.qty, 0);
-      document.getElementById("bag-items").innerHTML = bag.length
-        ? bag.map(x => `<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.size} × ${x.qty}</div></div><div class="font-bold">$${(x.price * x.qty).toFixed(2)}</div></div>`).join("")
-        : '<p class="text-xs text-[#0B192C]/60">Your bag is empty.</p>';
+      const sub = bag.reduce((s,x)=>s+x.price*x.qty,0), tax = sub*(window.WILMETTE_TAX_RATE||0.1025);
+      document.getElementById("bag-count").textContent = bag.reduce((s,x)=>s+x.qty,0);
+      document.getElementById("bag-items").innerHTML = bag.length ? bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between gap-2"><div><div class="text-[10px] font-bold text-[#15803D] uppercase">${x.team||""}</div><div class="font-bold">${x.item}</div><div class="text-xs">${x.size} • $${x.price.toFixed(2)}</div><div class="flex gap-2 mt-2"><button onclick="changeQty(${i},-1)" class="px-2 py-0.5 border rounded font-bold">−</button><span class="font-bold">${x.qty}</span><button onclick="changeQty(${i},1)" class="px-2 py-0.5 border rounded font-bold">+</button></div></div><div class="font-extrabold">$${(x.price*x.qty).toFixed(2)}</div></div>`).join("") : '<p class="text-xs text-[#0B192C]/60">Your bag is empty.</p>';
       document.getElementById("bag-sub").textContent = `$${sub.toFixed(2)}`;
       document.getElementById("bag-tax").textContent = `$${tax.toFixed(2)}`;
-      document.getElementById("bag-total").textContent = `$${(sub + tax).toFixed(2)}`;
-      if (bag.length && bag[bag.length - 1].url) document.getElementById("bag-checkout").href = bag[bag.length - 1].url;
+      document.getElementById("bag-total").textContent = `$${(sub+tax).toFixed(2)}`;
+      if (bag.length && bag[bag.length-1].url) document.getElementById("bag-checkout").href = bag[bag.length-1].url;
     }
     (async () => {
-      updateStatus(); renderBag();
+      updateClockAndStatus(); setInterval(updateClockAndStatus, 30000); renderBag();
       const s = await window.fetchShopState();
       if (s.heroHeadline) document.getElementById("hero-headline").innerHTML = s.heroHeadline;
       if (s.heroSubcopy) document.getElementById("hero-subcopy").innerHTML = s.heroSubcopy;
       if (s.videoBadge) document.getElementById("reel-badge").textContent = s.videoBadge;
       if (s.videoUrl) {
-        const yt = (s.videoUrl.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/) || [])[1];
-        document.getElementById("reel-box").innerHTML = yt
-          ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}" class="w-full h-full border-0" allowfullscreen></iframe>`
-          : `<video src="${s.videoUrl}" autoplay muted loop playsinline controls class="w-full h-full object-cover"></video>`;
+        const yt = (s.videoUrl.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/)||[])[1];
+        document.getElementById("reel-body").innerHTML = yt
+          ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}" class="w-full h-full rounded-xl border-0" allowfullscreen></iframe>`
+          : `<video src="${s.videoUrl}" autoplay muted loop playsinline controls class="w-full h-full object-cover rounded-xl"></video>`;
       }
-      window.__products = s.featuredProducts || [];
-      document.getElementById("featured-grid").innerHTML = window.__products.map((p, i) => `
+      window.__feat = s.featuredProducts || [];
+      document.getElementById("featured-grid").innerHTML = window.__feat.map((p,i)=>`
         <article class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between shadow-sm">
-          <a href="${p.url || s.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="block aspect-[4/3] bg-[#F3F0E8] overflow-hidden">
-            ${p.image ? `<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60">Shop Photo</div>`}
+          <a href="${p.url||s.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="block aspect-[4/3] bg-[#F3F0E8] overflow-hidden">
+            ${p.image?`<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Add photo in Dev Build</div>`}
           </a>
           <div class="p-4 space-y-2">
-            <div class="text-[11px] font-bold text-[#15803D]">${p.tag || "Shop Gear"}</div>
-            <a href="${p.url || s.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm hover:underline block">${p.item}</a>
-            <div class="flex items-center justify-between pt-2">
+            <div class="text-[11px] font-bold text-[#15803D] uppercase">${p.tag||"Shop Gear"}</div>
+            <a href="${p.url||s.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm hover:underline block">${p.item}</a>
+            <p class="text-xs text-[#0B192C]/75">${p.desc||""}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-[#E5DFD0]">
               <span class="font-extrabold text-sm">$${Number(p.price).toFixed(2)}</span>
-              <button type="button" onclick="addItem(window.__products[${i}])" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-bold">+ Bag</button>
+              <button type="button" onclick="addToBag(window.__feat[${i}])" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
             </div>
           </div>
         </article>`).join("");
