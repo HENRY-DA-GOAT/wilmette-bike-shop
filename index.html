@@ -15,17 +15,16 @@
   </style>
 </head>
 <body class="antialiased">
-  <!-- STICKY HEADER -->
   <header class="sticky top-0 z-40 bg-[#0B192C] text-white shadow-lg border-b border-white/10">
     <div class="bg-[#132742] text-[11px] sm:text-xs text-[#E5DFD0] px-3 py-1.5 border-b border-white/10">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <span id="top-parking-note">605 Green Bay Rd • <strong>Rear Parking Lot off Wilmette Ave</strong></span>
+        <span>605 Green Bay Rd • <strong>Rear Parking Lot off Wilmette Ave</strong></span>
         <span id="chicago-clock" class="font-mono text-amber-400">Wilmette, IL (CT)</span>
       </div>
     </div>
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="min-w-0">
-        <a href="#top" id="top-brand-title" class="font-bold text-sm sm:text-base text-white hover:text-amber-400 block truncate">Wilmette Bicycle &amp; Sport Shop</a>
+        <a href="#top" class="font-bold text-sm sm:text-base text-white hover:text-amber-400 block truncate">Wilmette Bicycle &amp; Sport Shop</a>
         <div class="flex items-center gap-2 mt-0.5">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-500">Est. 1932</span>
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10">
@@ -40,7 +39,6 @@
         <a href="#kids-helper" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">Kids' Sizing</a>
       </nav>
       <div class="flex items-center gap-1.5">
-        <a href="https://maps.google.com/?q=605+Green+Bay+Rd+Wilmette+IL" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">Directions</a>
         <a id="header-call-btn" href="tel:+18472511404" class="px-3 py-2 rounded-xl bg-[#15803D] hover:bg-[#116631] text-xs font-bold">Call (847) 251-1404</a>
         <button type="button" onclick="toggleBag(true)" class="px-3 py-2 rounded-xl bg-[#D97706] hover:bg-[#F59E0B] text-[#0B192C] text-xs font-extrabold">Bag (<span id="bag-count">0</span>)</button>
       </div>
@@ -48,18 +46,17 @@
   </header>
 
   <main id="top">
-    <!-- HERO + SHOP REEL -->
     <section class="bg-[#0B192C] text-white heritage-stripe border-b-4 border-[#D97706] py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
-          <div id="hero-kicker" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#132742] border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#132742] border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
             Steps Off The Green Bay Trail • Wilmette, IL
           </div>
           <h1 id="hero-headline" class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
             The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>
           </h1>
-          <p id="hero-subcopy" class="text-base sm:text-lg text-[#E5DFD0]/90 leading-relaxed">
-            Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting—no appointment required.
+          <p class="text-base sm:text-lg text-[#E5DFD0]/90 leading-relaxed">
+            Four generations of neighborhood craftsmanship at <strong class="text-white">605 Green Bay Rd</strong>. Walk in for same-day bicycle repairs, precision skate sharpening, custom baseball glove re-lacing, and local team outfitting.
           </p>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="jumpService('bike')" class="px-3.5 py-2 rounded-full bg-[#15803D] text-white text-xs sm:text-sm font-semibold">🚲 Bikes &amp; Info</button>
@@ -69,7 +66,7 @@
           </div>
         </div>
         <div class="lg:col-span-5">
-          <div id="reel-frame" class="aspect-[4/5] rounded-2xl bg-[#132742] border border-amber-500/30 overflow-hidden flex flex-col justify-between p-5 shadow-2xl">
+          <div class="aspect-[4/5] rounded-2xl bg-[#132742] border border-amber-500/30 overflow-hidden flex flex-col justify-between p-5 shadow-2xl">
             <div class="flex justify-between items-center">
               <span id="reel-badge" class="px-2.5 py-1 rounded-full bg-black/55 text-[11px] font-bold uppercase text-white">Shop Reel Showcase</span>
               <span class="text-[11px] font-mono text-amber-400">9:16 / 4K READY</span>
@@ -91,50 +88,44 @@
       </div>
     </section>
 
-    <!-- FEATURED GEAR -->
     <section class="bg-[#F3F0E8] border-b border-[#E5DFD0] py-8">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="font-serif text-xl sm:text-2xl font-bold">Featured Shop Gear</h2>
-          <button type="button" onclick="toggleBag(true)" class="text-xs sm:text-sm font-bold text-[#15803D] hover:underline">View Bag &amp; Tax →</button>
+          <button type="button" onclick="toggleBag(true)" class="text-xs sm:text-sm font-bold text-[#15803D] hover:underline">Order Planner &amp; Tax →</button>
         </div>
         <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
-    <!-- 4 CORE SERVICES + DROPDOWN SERVICE & REPAIR INFO -->
     <section id="services" class="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-2">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#15803D]">Same-Day Flats &amp; Tunes</span>
           <h3 class="font-serif text-xl font-bold">Bicycle Sales &amp; Same-Day Repairs</h3>
-          <p class="text-sm text-[#0B192C]/80">Walk-in flats, safety tune-ups, drivetrain overhauls, kids' bikes, and kids' bike trade-in program.</p>
+          <p class="text-sm text-[#0B192C]/80">Walk-in flats, safety tune-ups, drivetrain overhauls, kids' bikes, and trade-ins.</p>
           <button type="button" onclick="jumpService('bike')" class="text-sm font-bold text-[#15803D] hover:underline">View Bike Repair Info →</button>
         </article>
         <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-2">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FFFBEB] text-[#D97706]">30+ Years Experience</span>
           <h3 class="font-serif text-xl font-bold">Pro Skate Sharpening &amp; Blade Service</h3>
-          <p class="text-sm text-[#0B192C]/80">Hockey, figure, and rec skates, custom radiusing, holder/blade repairs, conversions, and punch cards.</p>
+          <p class="text-sm text-[#0B192C]/80">Hockey, figure, and rec skates, custom radiusing, holder/blade repairs, and punch cards.</p>
           <button type="button" onclick="jumpService('skate')" class="text-sm font-bold text-[#15803D] hover:underline">Check Skate Info →</button>
         </article>
         <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-2">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3F0E8]">Pro-Grade Rawhide</span>
           <h3 class="font-serif text-xl font-bold">Baseball &amp; Softball Glove Repair</h3>
-          <p class="text-sm text-[#0B192C]/80">Full leather re-lacing, conditioning, bat regripping, and catcher's gear/helmet hardware.</p>
+          <p class="text-sm text-[#0B192C]/80">Full leather re-lacing, conditioning, bat regripping, and catcher's gear hardware.</p>
           <button type="button" onclick="jumpService('glove')" class="text-sm font-bold text-[#15803D] hover:underline">Glove Re-Lacing Info →</button>
         </article>
         <article class="bg-white rounded-2xl p-6 border border-[#E5DFD0] space-y-2">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F0FDF4] text-[#15803D]">Wilmette &amp; North Shore</span>
           <h3 class="font-serif text-xl font-bold">Teams, Leagues &amp; Camp Outfitters</h3>
           <p class="text-sm text-[#0B192C]/80">Youth team orders, school athletics, and summer camp packing checklists.</p>
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="jumpService('team')" class="text-sm font-bold text-[#15803D] hover:underline">Checklist Info →</button>
-            <a href="mailto:wilmettesportshop@comcast.net" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0B192C] text-white">Email Inquiry</a>
-          </div>
+          <button type="button" onclick="jumpService('team')" class="text-sm font-bold text-[#15803D] hover:underline">Checklist Info →</button>
         </article>
       </div>
 
-      <!-- CONDENSED DROPDOWN SERVICE & REPAIR INFO -->
       <div id="repair-info" class="scroll-mt-24 bg-[#0B192C] text-white rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -155,7 +146,6 @@
       </div>
     </section>
 
-    <!-- CONDENSED TEAM OUTFITTER DROPDOWN PORTAL -->
     <section id="team-portal" class="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pb-12">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DFD0] shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DFD0]">
@@ -165,7 +155,6 @@
           </div>
           <span id="team-count-badge" class="px-3 py-1 rounded-full bg-[#F3F0E8] text-xs font-bold">20 Stores</span>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-4">
             <label for="sport-dropdown" class="block text-[11px] font-bold uppercase text-[#0B192C]/70 mb-1">1. Filter Sport</label>
@@ -176,12 +165,10 @@
             <select id="team-dropdown" onchange="renderTeamCard()" class="w-full rounded-xl border-2 border-[#0B192C]/20 bg-white px-3.5 py-2.5 text-sm font-bold"></select>
           </div>
         </div>
-
         <div id="team-card" class="bg-[#FAF9F6] rounded-2xl p-5 sm:p-6 border border-[#E5DFD0] space-y-4"></div>
       </div>
     </section>
 
-    <!-- KIDS' BIKE SIZE & TRADE-IN HELPER -->
     <section id="kids-helper" class="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pb-12">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DFD0] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-4">
@@ -200,47 +187,43 @@
         </div>
       </div>
     </section>
-
-    <!-- REVIEWS & REAR PARKING -->
-    <section class="bg-[#F3F0E8] border-t border-[#E5DFD0] py-12">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-        <div class="bg-[#0B192C] text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <h3 class="font-serif text-2xl font-bold">Rear Parking Lot Off Wilmette Ave</h3>
-            <p class="text-sm text-[#E5DFD0]/85 mt-1">Pull straight into our rear lot steps from the Green Bay Trail for easy bike, skate, and gear drop-off.</p>
-          </div>
-          <a href="https://maps.google.com/?q=605+Green+Bay+Rd+Wilmette+IL" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#D97706] text-[#0B192C] font-bold text-sm text-center">Open in Maps</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- FOOTER WITH DEV BUILD GATE -->
   <footer class="bg-[#0B192C] text-[#E5DFD0] border-t-4 border-[#15803D] py-10 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <span id="footer-contact">605 Green Bay Rd, Wilmette, IL 60091 • (847) 251-1404 • wilmettesportshop@comcast.net</span>
-      <button type="button" onclick="openDevAuth()" class="px-3 py-1.5 rounded-lg bg-[#132742] hover:bg-[#1D3759] text-amber-400 font-mono font-bold border border-amber-500/30">Dev Build</button>
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <a id="soc-ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">Instagram</a>
+          <a id="soc-fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">Facebook</a>
+          <a id="soc-sls" href="https://sidelineswap.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">SidelineSwap</a>
+          <a id="soc-call" href="tel:+18472511404" class="px-3.5 py-2 rounded-xl bg-[#15803D] hover:bg-[#116631] text-white">Call</a>
+          <a id="soc-email" href="mailto:wilmettesportshop@comcast.net" class="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-[#F59E0B] text-[#0B192C]">Email</a>
+        </div>
+        <button type="button" onclick="openDevAuth()" class="px-3 py-2 rounded-xl bg-[#132742] hover:bg-[#1D3759] text-amber-400 font-mono text-xs font-bold border border-amber-500/30">Dev Build</button>
+      </div>
+      <div class="text-center sm:text-left text-xs text-white/65 border-t border-white/10 pt-4">
+        605 Green Bay Rd, Wilmette, IL 60091 • Rear parking lot off Wilmette Ave • (847) 251-1404
+      </div>
     </div>
   </footer>
 
-  <!-- SHOPPING BAG DRAWER -->
   <div id="bag-backdrop" onclick="toggleBag(false)" class="fixed inset-0 z-50 bg-black/60 hidden"></div>
   <aside id="bag-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-[#0B192C] shadow-2xl translate-x-full transition-transform flex flex-col">
     <div class="bg-[#0B192C] text-white px-5 py-4 flex justify-between items-center">
-      <h2 class="font-serif text-lg font-bold">Your Shop &amp; Team Bag</h2>
+      <h2 class="font-serif text-lg font-bold">Order Planner &amp; Bag</h2>
       <button type="button" onclick="toggleBag(false)" class="px-2.5 py-1 rounded bg-white/10 text-xs">✕</button>
     </div>
     <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
     <div class="p-5 bg-[#F3F0E8] border-t space-y-2 text-sm">
+      <p class="text-[11px] text-[#0B192C]/70">Squarespace blocks cross-site cart injection; copy your list below and open the store to add items directly.</p>
       <div class="flex justify-between"><span>Subtotal</span><span id="bag-sub">$0.00</span></div>
       <div class="flex justify-between"><span>Wilmette Tax (10.25%)</span><span id="bag-tax">$0.00</span></div>
       <div class="flex justify-between font-extrabold text-base border-t pt-2"><span>Estimated Total</span><span id="bag-total" class="text-[#15803D]">$0.00</span></div>
-      <a id="bag-checkout" href="https://www.wilmettebikeandsport.com/" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl bg-[#15803D] text-white font-bold">Proceed to Official Checkout →</a>
+      <button type="button" onclick="copyOrderAndOpen()" class="w-full py-3 rounded-xl bg-[#15803D] text-white font-bold">Copy Order &amp; Open Store →</button>
+      <div id="bag-copy-msg" class="text-[11px] font-bold text-[#15803D] min-h-[1rem]"></div>
     </div>
   </aside>
 
-  <!-- DEV BUILD PASSWORD MODAL -->
   <div id="dev-auth" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
     <form onsubmit="unlockDev(event)" class="bg-white text-[#0B192C] rounded-2xl p-6 max-w-sm w-full space-y-3 shadow-2xl">
       <div class="flex justify-between items-center"><h3 class="font-serif text-xl font-bold">Dev Build</h3><button type="button" onclick="closeDevAuth()" class="text-sm font-bold">✕</button></div>
@@ -250,7 +233,6 @@
     </form>
   </div>
 
-  <!-- DEV BUILD DRAWER -->
   <aside id="dev-drawer" class="fixed inset-0 z-50 hidden bg-black/75 flex justify-end">
     <div class="bg-[#FAF9F6] text-[#0B192C] w-full max-w-3xl h-full overflow-y-auto p-5 sm:p-6 space-y-5 shadow-2xl">
       <div class="sticky top-0 bg-[#0B192C] text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-2 z-10">
@@ -263,17 +245,19 @@
       </div>
 
       <div class="bg-white rounded-2xl p-4 border space-y-2.5 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">npoint Endpoint &amp; Hero/Video</div>
-        <input id="d-npoint" type="url" onchange="saveDevMeta()" class="w-full rounded-lg border px-3 py-2 font-mono" placeholder="https://api.npoint.io/..." />
-        <input id="d-headline" onchange="saveDevMeta()" class="w-full rounded-lg border px-3 py-2" placeholder="Hero headline (HTML)" />
+        <div class="font-bold uppercase text-[#15803D]">Links, Socials &amp; Store Defaults</div>
+        <input id="d-npoint" type="url" onchange="saveDevMeta()" class="w-full rounded-lg border px-3 py-2 font-mono" placeholder="npoint URL" />
+        <input id="d-checkout" type="url" onchange="saveDevMeta()" class="w-full rounded-lg border px-3 py-2 font-mono" placeholder="Default /team-shops URL" />
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="d-video" type="url" onchange="saveDevMeta()" class="sm:col-span-2 rounded-lg border px-3 py-2 font-mono" placeholder="YouTube or MP4/WebM URL" />
-          <input id="d-badge" onchange="saveDevMeta()" class="rounded-lg border px-3 py-2" placeholder="Badge text" />
+          <input id="d-ig" type="url" onchange="saveDevMeta()" class="rounded-lg border px-3 py-2 font-mono" placeholder="Instagram URL" />
+          <input id="d-fb" type="url" onchange="saveDevMeta()" class="rounded-lg border px-3 py-2 font-mono" placeholder="Facebook URL" />
+          <input id="d-sls" type="url" onchange="saveDevMeta()" class="rounded-lg border px-3 py-2 font-mono" placeholder="SidelineSwap URL" />
         </div>
+        <input id="d-headline" onchange="saveDevMeta()" class="w-full rounded-lg border px-3 py-2" placeholder="Hero headline (HTML)" />
       </div>
 
       <div class="bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Featured Products (Name, Price, Link, Photo)</div>
+        <div class="font-bold uppercase text-[#15803D]">Featured Products</div>
         <form onsubmit="addDevProduct(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
           <input id="np-name" required placeholder="Name" class="rounded-lg border px-2.5 py-2" />
           <input id="np-price" required type="number" step="0.01" placeholder="Price" class="rounded-lg border px-2.5 py-2" />
@@ -297,7 +281,7 @@
 
       <div class="bg-white rounded-2xl p-4 border space-y-2 text-xs">
         <div class="flex justify-between items-center"><span class="font-bold uppercase text-[#15803D]">Raw JSON</span><button type="button" onclick="applyRawJson()" class="px-3 py-1 rounded bg-[#0B192C] text-amber-400 font-bold">Apply JSON</button></div>
-        <textarea id="d-json" rows="10" class="w-full rounded-lg border p-2.5 font-mono"></textarea>
+        <textarea id="d-json" rows="9" class="w-full rounded-lg border p-2.5 font-mono"></textarea>
       </div>
     </div>
   </aside>
@@ -305,49 +289,44 @@
   <script>
     const PASSCODE = "wilmette1932";
     const TAX_RATE = 0.1025;
-    const STATE_KEY = "wilmette_onefile_state_v1";
-    const BAG_KEY = "wilmette_onefile_bag_v1";
+    const STATE_KEY = "wilmette_onefile_state_v2";
+    const BAG_KEY = "wilmette_onefile_bag_v2";
     const GEAR = [["Hooded Sweatshirt",35],["Crew Neck T-Shirt",18],["Sweatpants",24],["Shorts",18],["Striped Tube Socks",10],["Winter Beanie",16],["Stadium Blanket",28]];
     const SPORTS = ["All Teams","Basketball","Hockey","Baseball & Softball","Lacrosse","Schools & Camps"];
+    const TEAM_BASE = "https://www.wilmettebikeandsport.com/team-shops";
 
     const DEFAULT_STATE = {
       npointUrl: "https://api.npoint.io/7f6d0b71607649bc24e6",
-      defaultCheckoutUrl: "https://www.wilmettebikeandsport.com/",
+      defaultCheckoutUrl: TEAM_BASE,
+      socials: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", sidelineswap: "https://sidelineswap.com/" },
       heroHeadline: 'The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>',
-      videoUrl: "",
-      videoBadge: "Shop Reel Showcase",
       featuredProducts: [
         { id:"p1", tag:"Sideline Cap", team:"Shop Classics", item:"Coach's Rope Style Cap", desc:"Braided rope bill & heritage fit.", price:30, size:"OSFA", image:"", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"p2", tag:"Crusaders", team:"Crusaders Basketball", item:"Crusaders Shooting Shirt", desc:"Breathable warm-up top.", price:26, size:"AS", image:"", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"p3", tag:"Bike Bench", team:"Bike Department", item:"Trail Saddle Tube & Lever Kit", desc:"Tube & levers for Green Bay Trail.", price:14, size:"Standard", image:"", url:"https://www.wilmettebikeandsport.com/" },
+        { id:"p2", tag:"Tigers Hockey", team:"Tigers Hockey", item:"Tigers Hockey Jersey", desc:"Rink-ready team jersey.", price:55, size:"AL", image:"", url:TEAM_BASE },
+        { id:"p3", tag:"Shop Basics", team:"Wilmette Shop", item:"Crew Neck T-Shirt", desc:"Everyday North Shore tee.", price:18, size:"AM", image:"", url:TEAM_BASE },
         { id:"p4", tag:"Skate Bench", team:"Skate Department", item:"5-Sharpen Skate Punch Card", desc:"Multi-sharpen card with hollow notes.", price:45, size:"5-Pack", image:"", url:"https://www.wilmettebikeandsport.com/" }
       ],
       teams: [
-        { id:"t1", name:"Crusaders Basketball", sport:"Basketball", note:"Court warm-ups & spirit wear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t2", name:"New Trier Trevians Softball", sport:"Baseball & Softball", note:"Diamond hoodies & dugout gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t3", name:"New Trier Hockey", sport:"Hockey", note:"Rink apparel & fan gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t4", name:"NT Bulldogs Uniform Store", sport:"Schools & Camps", note:"School athletics store", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t5", name:"Tigers Hockey", sport:"Hockey", note:"Ice layers & socks", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t6", name:"KWBA Team Shop", sport:"Baseball & Softball", note:"Kenilworth-Wilmette essentials", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t7", name:"Joseph Sears School", sport:"Schools & Camps", note:"School spirit & PE gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t8", name:"Grayhawks Hockey Club", sport:"Hockey", note:"Travel hockey apparel", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t9", name:"Watts HC", sport:"Hockey", note:"Club training tops", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t10", name:"SNAP Dance", sport:"Schools & Camps", note:"Studio warm-ups", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t11", name:"Windsor Tough", sport:"Schools & Camps", note:"Community & camp gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t12", name:"Vaders Athletics", sport:"Basketball", note:"Court apparel & shorts", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t13", name:"SVAJ", sport:"Baseball & Softball", note:"Field program gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t14", name:"Garbagemen Lacrosse", sport:"Lacrosse", note:"Lax hoodies & shorts", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t15", name:"Saints LAX", sport:"Lacrosse", note:"Sideline layers", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t16", name:"OTG", sport:"Lacrosse", note:"Training kits", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t17", name:"Winnetka Hockey", sport:"Hockey", note:"Rink sweaters & gear", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t18", name:"Custom Seasonal Team Slot #18", sport:"Schools & Camps", note:"Open seasonal slot", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t19", name:"Custom Seasonal Team Slot #19", sport:"Baseball & Softball", note:"Open league slot", url:"https://www.wilmettebikeandsport.com/" },
-        { id:"t20", name:"Custom Seasonal Team Slot #20", sport:"Lacrosse", note:"Open club slot", url:"https://www.wilmettebikeandsport.com/" }
-      ],
-      reviews: [
-        { quote:"Fast flat repair right off the Green Bay Trail with honest mechanics.", author:"— Wilmette Cyclist" },
-        { quote:"30+ years of skate sharpening experience shows every time we hit the ice.", author:"— North Shore Hockey Family" },
-        { quote:"Great kids’ bike trade-in program and pro rawhide glove re-lacing.", author:"— Winnetka Baseball Parent" }
+        { id:"t1", name:"Crusaders Basketball", sport:"Basketball", note:"Court warm-ups & spirit wear", url:TEAM_BASE },
+        { id:"t2", name:"New Trier Trevians Softball", sport:"Baseball & Softball", note:"Diamond hoodies & dugout gear", url:TEAM_BASE },
+        { id:"t3", name:"New Trier Hockey", sport:"Hockey", note:"Rink apparel & fan gear", url:TEAM_BASE },
+        { id:"t4", name:"NT Bulldogs Uniform Store", sport:"Schools & Camps", note:"School athletics store", url:"https://www.wilmettebikeandsport.com/new-team-bulldogs" },
+        { id:"t5", name:"Tigers Hockey", sport:"Hockey", note:"Ice layers & socks", url:TEAM_BASE },
+        { id:"t6", name:"KWBA Team Shop", sport:"Baseball & Softball", note:"Kenilworth-Wilmette essentials", url:TEAM_BASE },
+        { id:"t7", name:"Joseph Sears School", sport:"Schools & Camps", note:"School spirit & PE gear", url:TEAM_BASE },
+        { id:"t8", name:"Grayhawks Hockey Club", sport:"Hockey", note:"Travel hockey apparel", url:TEAM_BASE },
+        { id:"t9", name:"Watts HC", sport:"Hockey", note:"Club training tops", url:TEAM_BASE },
+        { id:"t10", name:"SNAP Dance", sport:"Schools & Camps", note:"Studio warm-ups", url:TEAM_BASE },
+        { id:"t11", name:"Windsor Tough", sport:"Schools & Camps", note:"Community & camp gear", url:TEAM_BASE },
+        { id:"t12", name:"Vaders Athletics", sport:"Basketball", note:"Court apparel & shorts", url:TEAM_BASE },
+        { id:"t13", name:"SVAJ", sport:"Baseball & Softball", note:"Field program gear", url:TEAM_BASE },
+        { id:"t14", name:"Garbagemen Lacrosse", sport:"Lacrosse", note:"Lax hoodies & shorts", url:TEAM_BASE },
+        { id:"t15", name:"Saints LAX", sport:"Lacrosse", note:"Sideline layers", url:TEAM_BASE },
+        { id:"t16", name:"OTG", sport:"Lacrosse", note:"Training kits", url:TEAM_BASE },
+        { id:"t17", name:"Winnetka Hockey", sport:"Hockey", note:"Rink sweaters & gear", url:TEAM_BASE },
+        { id:"t18", name:"Custom Seasonal Team Slot #18", sport:"Schools & Camps", note:"Open seasonal slot", url:TEAM_BASE },
+        { id:"t19", name:"Custom Seasonal Team Slot #19", sport:"Baseball & Softball", note:"Open league slot", url:TEAM_BASE },
+        { id:"t20", name:"Custom Seasonal Team Slot #20", sport:"Lacrosse", note:"Open club slot", url:TEAM_BASE }
       ]
     };
 
@@ -368,9 +347,9 @@
         if (!s) return structuredClone(DEFAULT_STATE);
         return {
           ...DEFAULT_STATE, ...s,
+          socials: { ...DEFAULT_STATE.socials, ...(s.socials || {}) },
           featuredProducts: Array.isArray(s.featuredProducts) && s.featuredProducts.length ? s.featuredProducts : DEFAULT_STATE.featuredProducts,
-          teams: Array.isArray(s.teams) && s.teams.length ? s.teams : DEFAULT_STATE.teams,
-          reviews: Array.isArray(s.reviews) && s.reviews.length ? s.reviews : DEFAULT_STATE.reviews
+          teams: Array.isArray(s.teams) && s.teams.length ? s.teams : DEFAULT_STATE.teams
         };
       } catch { return structuredClone(DEFAULT_STATE); }
     }
@@ -389,14 +368,10 @@
 
     function renderAll() {
       document.getElementById("hero-headline").innerHTML = state.heroHeadline || DEFAULT_STATE.heroHeadline;
-      document.getElementById("reel-badge").textContent = state.videoBadge || "Shop Reel Showcase";
-      const vUrl = (state.videoUrl || "").trim();
-      if (vUrl) {
-        const yt = (vUrl.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/) || [])[1];
-        document.getElementById("reel-body").innerHTML = yt
-          ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}" class="w-full h-full rounded-xl border-0" allowfullscreen></iframe>`
-          : `<video src="${vUrl}" autoplay muted loop playsinline controls class="w-full h-full object-cover rounded-xl"></video>`;
-      }
+      document.getElementById("soc-ig").href = state.socials.instagram || "https://www.instagram.com/";
+      document.getElementById("soc-fb").href = state.socials.facebook || "https://www.facebook.com/";
+      document.getElementById("soc-sls").href = state.socials.sidelineswap || "https://sidelineswap.com/";
+
       document.getElementById("featured-grid").innerHTML = state.featuredProducts.map((p,i)=>`
         <article class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between shadow-sm">
           <a href="${p.url||state.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="block aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
@@ -417,20 +392,12 @@
       const curSp = spSel.value || "All Teams";
       spSel.innerHTML = SPORTS.map(s=>`<option ${s===curSp?"selected":""}>${s}</option>`).join("");
       fillTeamDropdown();
-
-      document.getElementById("reviews-grid").innerHTML = state.reviews.map(r=>`
-        <div class="bg-white rounded-2xl p-5 border border-[#E5DFD0]"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm italic mt-2">“${r.quote}”</p><div class="text-xs font-bold mt-3">${r.author}</div></div>`).join("");
-
       renderServiceInfo();
       renderBag();
       if (devUnlocked) renderDevLists();
     }
 
-    function jumpService(key) {
-      document.getElementById("service-dropdown").value = key;
-      renderServiceInfo();
-      document.getElementById("repair-info").scrollIntoView({ behavior:"smooth" });
-    }
+    function jumpService(key) { document.getElementById("service-dropdown").value = key; renderServiceInfo(); document.getElementById("repair-info").scrollIntoView({behavior:"smooth"}); }
     function renderServiceInfo() {
       const d = SERVICES[document.getElementById("service-dropdown").value] || SERVICES.bike;
       document.getElementById("service-info-panel").innerHTML = `
@@ -444,14 +411,13 @@
         </div>`;
     }
 
-    function fillTeamDropdown(prefId=null) {
+    function fillTeamDropdown() {
       const sp = document.getElementById("sport-dropdown").value;
       const rows = sp==="All Teams" ? state.teams : state.teams.filter(t=>t.sport===sp);
       const list = rows.length ? rows : state.teams;
       document.getElementById("team-count-badge").textContent = `${state.teams.length} Stores`;
       const sel = document.getElementById("team-dropdown");
       sel.innerHTML = list.map(t=>`<option value="${t.id}">${t.name} (${t.sport})</option>`).join("");
-      if (prefId && list.some(t=>t.id===prefId)) sel.value = prefId;
       renderTeamCard();
     }
     function renderTeamCard() {
@@ -480,29 +446,35 @@
     function renderBag(){
       const sub=bag.reduce((s,x)=>s+x.price*x.qty,0), tax=sub*TAX_RATE;
       document.getElementById("bag-count").textContent=bag.reduce((s,x)=>s+x.qty,0);
-      document.getElementById("bag-items").innerHTML=bag.length?bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.team} • ${x.size} × ${x.qty}</div></div><div class="text-right font-bold">$${(x.price*x.qty).toFixed(2)}<button onclick="bag.splice(${i},1);localStorage.setItem(BAG_KEY,JSON.stringify(bag));renderBag()" class="block text-[11px] text-red-700 underline ml-auto mt-1">Remove</button></div></div>`).join(""):`<p class="text-xs text-[#0B192C]/60">Your bag is empty.</p>`;
+      document.getElementById("bag-items").innerHTML=bag.length?bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.team} • ${x.size} × ${x.qty}</div></div><div class="text-right font-bold">$${(x.price*x.qty).toFixed(2)}<button onclick="bag.splice(${i},1);localStorage.setItem(BAG_KEY,JSON.stringify(bag));renderBag()" class="block text-[11px] text-red-700 underline ml-auto mt-1">Remove</button></div></div>`).join(""):`<p class="text-xs text-[#0B192C]/60">Your order planner is empty.</p>`;
       document.getElementById("bag-sub").textContent=`$${sub.toFixed(2)}`; document.getElementById("bag-tax").textContent=`$${tax.toFixed(2)}`; document.getElementById("bag-total").textContent=`$${(sub+tax).toFixed(2)}`;
-      if(bag.length&&bag[bag.length-1].url)document.getElementById("bag-checkout").href=bag[bag.length-1].url;
+    }
+    async function copyOrderAndOpen(){
+      const target = (bag.length && bag[bag.length-1].url) || state.defaultCheckoutUrl || TEAM_BASE;
+      const summary = bag.map(x=>`- ${x.qty}x ${x.item} (${x.size}, ${x.team})`).join("\n");
+      try{ await navigator.clipboard.writeText(summary || target); document.getElementById("bag-copy-msg").textContent="Order copied — opening store."; }
+      catch{ document.getElementById("bag-copy-msg").textContent="Opening store."; }
+      window.open(target,"_blank","noopener,noreferrer");
     }
 
-    // DEV BUILD
     function openDevAuth(){ if(devUnlocked){openDevDrawer();return;} document.getElementById("dev-err").classList.add("hidden"); document.getElementById("dev-pass").value=""; document.getElementById("dev-auth").classList.remove("hidden"); }
     function closeDevAuth(){ document.getElementById("dev-auth").classList.add("hidden"); }
     function unlockDev(e){ e.preventDefault(); if(document.getElementById("dev-pass").value.trim()!==PASSCODE){document.getElementById("dev-err").classList.remove("hidden");return;} devUnlocked=true; closeDevAuth(); openDevDrawer(); }
     function openDevDrawer(){
       document.getElementById("d-npoint").value=state.npointUrl||"";
+      document.getElementById("d-checkout").value=state.defaultCheckoutUrl||TEAM_BASE;
+      document.getElementById("d-ig").value=state.socials.instagram||"";
+      document.getElementById("d-fb").value=state.socials.facebook||"";
+      document.getElementById("d-sls").value=state.socials.sidelineswap||"";
       document.getElementById("d-headline").value=state.heroHeadline||"";
-      document.getElementById("d-video").value=state.videoUrl||"";
-      document.getElementById("d-badge").value=state.videoBadge||"Shop Reel Showcase";
-      renderDevLists();
-      document.getElementById("dev-drawer").classList.remove("hidden");
+      renderDevLists(); document.getElementById("dev-drawer").classList.remove("hidden");
     }
     function closeDevDrawer(){ document.getElementById("dev-drawer").classList.add("hidden"); }
     function saveDevMeta(){
       state.npointUrl=document.getElementById("d-npoint").value.trim();
+      state.defaultCheckoutUrl=document.getElementById("d-checkout").value.trim()||TEAM_BASE;
+      state.socials={ instagram:document.getElementById("d-ig").value.trim(), facebook:document.getElementById("d-fb").value.trim(), sidelineswap:document.getElementById("d-sls").value.trim() };
       state.heroHeadline=document.getElementById("d-headline").value;
-      state.videoUrl=document.getElementById("d-video").value.trim();
-      state.videoBadge=document.getElementById("d-badge").value.trim()||"Shop Reel Showcase";
       saveLocal(); renderAll();
     }
     function renderDevLists(){
@@ -530,7 +502,7 @@
     async function pullNpoint(){
       if(!state.npointUrl)return;
       try{ const r=await fetch(state.npointUrl,{cache:"no-store"}); const d=await r.json();
-        if(d && Array.isArray(d.teams) && d.teams.length){ state={...state,...d}; saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Pulled from npoint"; }
+        if(d && Array.isArray(d.teams) && d.teams.length){ state={...state,...d,socials:{...state.socials,...(d.socials||{})}}; saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Pulled from npoint"; }
         else document.getElementById("dev-sync-msg").textContent="npoint lacked teams; kept local 20";
       }catch(e){ document.getElementById("dev-sync-msg").textContent="Pull failed: "+e.message; }
     }
