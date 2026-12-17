@@ -26,32 +26,39 @@
     <section>
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-serif text-2xl font-bold">Featured Gear</h2>
-        <span class="text-xs text-[#0B192C]/70">Click a photo/title to open its link</span>
+        <span class="text-xs text-[#0B192C]/70">Click a photo or title to open its link</span>
       </div>
       <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
   </main>
 
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-xs text-[#0B192C]/70 flex justify-between">
+    <span>605 Green Bay Rd, Wilmette, IL</span>
+    <a href="teams.html#dev-build" class="underline font-semibold">Dev Build</a>
+  </footer>
+
   <script>
-    const state = window.loadShopState();
-    const grid = document.getElementById("product-grid");
-    grid.innerHTML = state.products.map(p => `
-      <article class="bg-white rounded-xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between shadow-sm">
-        <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="block bg-[#F3F0E8] aspect-[4/3] overflow-hidden">
-          ${p.image
-            ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />`
-            : `<div class="w-full h-full flex items-center justify-center text-xs font-bold text-[#0B192C]/60">No photo set yet</div>`}
-        </a>
-        <div class="p-4 space-y-2">
-          <div class="text-xs font-bold text-[#15803D]">${p.tag || "Shop Gear"}</div>
-          <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-lg hover:underline block">${p.name}</a>
-          <div class="flex items-center justify-between pt-2">
-            <span class="font-extrabold">$${Number(p.price).toFixed(2)}</span>
-            <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-bold">Open Link →</a>
+    (async () => {
+      const state = await window.loadShopStateRemote();
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = state.products.map(p => `
+        <article class="bg-white rounded-xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between shadow-sm">
+          <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="block bg-[#F3F0E8] aspect-[4/3] overflow-hidden">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex items-center justify-center text-xs font-bold text-[#0B192C]/60">No photo set yet</div>`}
+          </a>
+          <div class="p-4 space-y-2">
+            <div class="text-xs font-bold text-[#15803D]">${p.tag || "Shop Gear"}</div>
+            <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-lg hover:underline block">${p.name}</a>
+            <div class="flex items-center justify-between pt-2">
+              <span class="font-extrabold">$${Number(p.price).toFixed(2)}</span>
+              <a href="${p.url || state.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-bold">Open Link →</a>
+            </div>
           </div>
-        </div>
-      </article>
-    `).join("");
+        </article>
+      `).join("");
+    })();
   </script>
 </body>
 </html>
