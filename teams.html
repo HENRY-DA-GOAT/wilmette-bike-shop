@@ -2,90 +2,112 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Team Stores | Wilmette Bicycle &amp; Sport Shop</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="shop-config.js"></script>
 </head>
-<body class="bg-[#FAF9F6] text-[#0B192C]">
-  <header class="sticky top-0 z-40 bg-[#0B192C] text-white border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="font-bold text-sm sm:text-base">Wilmette Bicycle &amp; Sport Shop • 1932</a>
+<body class="bg-[#FAF9F6] text-[#0B192C] antialiased">
+  <header class="sticky top-0 z-40 bg-[#0B192C] text-white shadow-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <a href="index.html" class="font-bold text-sm sm:text-base text-white">Wilmette Bicycle &amp; Sport Shop</a>
+        <div class="text-[11px] text-amber-400 font-mono" id="chicago-clock">Wilmette, IL (CT)</div>
+      </div>
       <nav aria-label="Primary Pages" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
         <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Home</a>
-        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Services &amp; Sizing</a>
+        <a href="services.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Services &amp; Info</a>
         <a href="teams.html" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white">Team Stores</a>
       </nav>
-      <a href="tel:+18472511404" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-xs font-bold">Call (847) 251-1404</a>
+      <button type="button" onclick="toggleBag(true)" class="px-3 py-2 rounded-xl bg-[#D97706] text-[#0B192C] text-xs font-extrabold">Bag (<span id="bag-count">0</span>)</button>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-10">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
     <section class="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DFD0] shadow-sm space-y-5">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#15803D]">Condensed Team Outfitter</span>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">North Shore Team &amp; School Stores</h1>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#15803D]">North Shore Outfitter</span>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Team &amp; School Spirit Wear Selector</h1>
+        </div>
+        <span id="team-count" class="px-3 py-1 rounded-full bg-[#F3F0E8] text-xs font-bold">20 Stores</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <select id="sport-filter" class="rounded-xl border border-[#E5DFD0] bg-[#FAF9F6] px-3 py-2.5 text-sm font-bold"></select>
-        <select id="team-select" class="rounded-xl border border-[#E5DFD0] bg-white px-3 py-2.5 text-sm font-bold"></select>
+        <select id="sport-select" class="rounded-xl border border-[#E5DFD0] bg-[#FAF9F6] px-3.5 py-2.5 text-sm font-bold"></select>
+        <select id="team-select" class="rounded-xl border border-[#E5DFD0] bg-white px-3.5 py-2.5 text-sm font-bold"></select>
       </div>
       <div id="team-card" class="bg-[#FAF9F6] rounded-2xl p-5 border border-[#E5DFD0] space-y-4"></div>
     </section>
   </main>
 
-  <footer class="bg-[#0B192C] text-white/80 border-t-4 border-[#15803D] mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+  <footer class="bg-[#0B192C] text-[#E5DFD0] border-t-4 border-[#15803D] py-8 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <span>605 Green Bay Rd, Wilmette, IL 60091 • (847) 251-1404 • wilmettesportshop@comcast.net</span>
-      <a href="studio.html" class="text-[11px] text-white/30 hover:text-white/70">build 1932</a>
+      <a href="studio.html" class="text-white/40 hover:text-amber-400 font-semibold">Dev Build</a>
     </div>
   </footer>
+
+  <aside id="bag-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-[#0B192C] shadow-2xl translate-x-full transition-transform flex flex-col">
+    <div class="bg-[#0B192C] text-white px-5 py-4 flex justify-between items-center"><h2 class="font-serif text-lg font-bold">Your Bag</h2><button type="button" onclick="toggleBag(false)" class="px-2.5 py-1 rounded bg-white/10 text-xs">✕</button></div>
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
+    <div class="p-5 bg-[#F3F0E8] border-t space-y-2 text-sm">
+      <div class="flex justify-between"><span>Subtotal</span><span id="bag-sub">$0.00</span></div>
+      <div class="flex justify-between"><span>Wilmette Tax (10.25%)</span><span id="bag-tax">$0.00</span></div>
+      <div class="flex justify-between font-extrabold border-t pt-2"><span>Total</span><span id="bag-total" class="text-[#15803D]">$0.00</span></div>
+      <a id="bag-checkout" href="https://www.wilmettebikeandsport.com/" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl bg-[#15803D] text-white font-bold">Proceed to Official Checkout →</a>
+    </div>
+  </aside>
 
   <script>
     const GEAR = [["Hooded Sweatshirt",35],["Crew Neck T-Shirt",18],["Sweatpants",24],["Shorts",18],["Striped Tube Socks",10],["Winter Beanie",16],["Stadium Blanket",28]];
     const SPORTS = ["All Teams","Basketball","Hockey","Baseball & Softball","Lacrosse","Schools & Camps"];
-    let state;
-    function fillTeams() {
-      const sp = document.getElementById("sport-filter").value;
-      const list = sp === "All Teams" ? state.teams : state.teams.filter(t => t.sport === sp);
-      const sel = document.getElementById("team-select");
-      sel.innerHTML = (list.length ? list : state.teams).map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+    let state, bag = JSON.parse(localStorage.getItem(window.SHOP_BAG_KEY)||"[]");
+    function toggleBag(open){document.getElementById("bag-drawer").classList.toggle("translate-x-full",!open);}
+    function renderBag(){
+      const sub=bag.reduce((s,x)=>s+x.price*x.qty,0), tax=sub*(window.WILMETTE_TAX_RATE||0.1025);
+      document.getElementById("bag-count").textContent=bag.reduce((s,x)=>s+x.qty,0);
+      document.getElementById("bag-items").innerHTML=bag.length?bag.map(x=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.team} • ${x.size} × ${x.qty}</div></div><div class="font-bold">$${(x.price*x.qty).toFixed(2)}</div></div>`).join(""):`<p class="text-xs">Bag is empty.</p>`;
+      document.getElementById("bag-sub").textContent=`$${sub.toFixed(2)}`; document.getElementById("bag-tax").textContent=`$${tax.toFixed(2)}`; document.getElementById("bag-total").textContent=`$${(sub+tax).toFixed(2)}`;
+      if(bag.length&&bag[bag.length-1].url)document.getElementById("bag-checkout").href=bag[bag.length-1].url;
+    }
+    function fillTeams(){
+      const sp=document.getElementById("sport-select").value;
+      const list=sp==="All Teams"?state.teams:state.teams.filter(t=>t.sport===sp);
+      const sel=document.getElementById("team-select");
+      sel.innerHTML=(list.length?list:state.teams).map(t=>`<option value="${t.id}">${t.name} (${t.sport})</option>`).join("");
       renderTeamCard();
     }
-    function renderTeamCard() {
-      const t = state.teams.find(x => x.id === document.getElementById("team-select").value) || state.teams[0];
-      if (!t) return;
-      document.getElementById("team-card").innerHTML = `
-        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-[#0B192C] text-amber-400 text-xs font-bold">${t.sport}</span><span id="t-price" class="font-extrabold text-[#15803D]">$35.00</span></div>
+    function renderTeamCard(){
+      const t=state.teams.find(x=>x.id===document.getElementById("team-select").value)||state.teams[0];
+      if(!t)return;
+      document.getElementById("team-card").innerHTML=`
+        <div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full bg-[#0B192C] text-amber-400 text-xs font-bold">${t.sport}</span><span id="t-price" class="font-extrabold text-[#15803D]">$35.00</span></div>
         <h2 class="font-serif text-xl font-bold">${t.name}</h2>
-        <p class="text-xs text-[#0B192C]/75">${t.note || ""}</p>
+        <p class="text-xs text-[#0B192C]/75">${t.note||""}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <select id="t-gear" onchange="document.getElementById('t-price').textContent='$'+Number(this.selectedOptions[0].dataset.p).toFixed(2)" class="rounded-xl border bg-white px-3 py-2 text-xs font-semibold">
-            ${GEAR.map(([n,p]) => `<option value="${n}" data-p="${p}">${n} ($${p})</option>`).join("")}
-          </select>
-          <select id="t-size" class="rounded-xl border bg-white px-3 py-2 text-xs font-semibold">
-            <option>Youth YS</option><option>Youth YM</option><option>Youth YL</option><option selected>Adult M</option><option>Adult L</option><option>Adult XL</option>
-          </select>
+          <select id="t-gear" onchange="document.getElementById('t-price').textContent='$'+Number(this.selectedOptions[0].dataset.p).toFixed(2)" class="rounded-xl border bg-white px-3 py-2 text-xs font-semibold">${GEAR.map(([n,p])=>`<option value="${n}" data-p="${p}">${n} ($${p})</option>`).join("")}</select>
+          <select id="t-size" class="rounded-xl border bg-white px-3 py-2 text-xs font-semibold"><option>Youth YS</option><option>Youth YM</option><option>Youth YL</option><option selected>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option></select>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" onclick="addTeamBag('${t.name.replace(/'/g,"\\'")}','${(t.url||state.defaultCheckoutUrl).replace(/'/g,"\\'")}')" class="px-4 py-2 rounded-xl bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
-          <a href="${t.url || state.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#0B192C] text-amber-400 text-xs font-bold">Open Live Team Store →</a>
+          <button type="button" onclick="addTeam('${t.name.replace(/'/g,"\\'")}','${(t.url||state.defaultCheckoutUrl).replace(/'/g,"\\'")}')" class="px-4 py-2.5 rounded-xl bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
+          <a href="${t.url||state.defaultCheckoutUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#0B192C] text-amber-400 text-xs font-bold">Open Live Team Store →</a>
         </div>`;
     }
-    function addTeamBag(team, url) {
-      const g = document.getElementById("t-gear"), s = document.getElementById("t-size").value;
-      const bag = JSON.parse(localStorage.getItem(window.SHOP_BAG_KEY) || "[]");
-      bag.push({ id: team + g.value + s, team, item: g.value, size: s, price: Number(g.selectedOptions[0].dataset.p), qty: 1, url });
-      localStorage.setItem(window.SHOP_BAG_KEY, JSON.stringify(bag));
-      alert(`Added ${g.value} (${s}) to bag.`);
+    function addTeam(team,url){
+      const g=document.getElementById("t-gear"), s=document.getElementById("t-size").value;
+      const f=bag.find(x=>x.id===team+g.value+s);
+      if(f)f.qty+=1; else bag.push({id:team+g.value+s,team,item:g.value,size:s,price:Number(g.selectedOptions[0].dataset.p),qty:1,url});
+      localStorage.setItem(window.SHOP_BAG_KEY,JSON.stringify(bag)); renderBag(); toggleBag(true);
     }
-    (async () => {
-      state = await window.fetchShopState();
-      const sf = document.getElementById("sport-filter");
-      sf.innerHTML = SPORTS.map(s => `<option>${s}</option>`).join("");
-      sf.addEventListener("change", fillTeams);
-      document.getElementById("team-select").addEventListener("change", renderTeamCard);
+    (async()=>{
+      renderBag(); state=await window.fetchShopState();
+      document.getElementById("team-count").textContent=`${state.teams.length} Stores`;
+      const sf=document.getElementById("sport-select");
+      sf.innerHTML=SPORTS.map(s=>`<option>${s}</option>`).join("");
+      sf.addEventListener("change",fillTeams);
+      document.getElementById("team-select").addEventListener("change",renderTeamCard);
       fillTeams();
+      setInterval(()=>{const ch=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));document.getElementById("chicago-clock").textContent=`${ch.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})} CT`;},1000);
     })();
   </script>
 </body>
