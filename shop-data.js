@@ -1,4 +1,4 @@
-window.NPOINT_URL = "https://api.npoint.io/YOUR_NPOINT_ID";
+window.NPOINT_URL = "https://api.npoint.io/7f6d0b71607649bc24e6";
 
 window.SHOP_DEFAULT = {
   checkoutUrl: "https://www.wilmettebikeandsport.com/",
