@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Dev Build | Wilmette Bicycle &amp; Sport Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shop-config.js"></script>
+</head>
+<body class="bg-[#0B192C] text-white min-h-screen p-4 sm:p-8">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+      <a href="index.html" class="text-xs text-white/80 hover:text-amber-400">← Back to Storefront</a>
+      <span id="status" class="text-xs font-semibold text-emerald-300"></span>
+    </div>
+
+    <form id="authForm" class="bg-[#132742] p-6 rounded-2xl border border-white/10 max-w-sm space-y-3">
+      <h1 class="font-serif text-xl font-bold">Dev Build Unlock</h1>
+      <input id="passInput" type="password" required autocomplete="off" placeholder="Passcode" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" />
+      <button class="w-full py-2.5 rounded-xl bg-[#D97706] text-[#0B192C] font-bold text-sm">Unlock</button>
+    </form>
+
+    <div id="studio" class="hidden space-y-6">
+      <section class="bg-[#132742] p-5 rounded-2xl border border-white/10 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-amber-400">Hero Copy &amp; Top Video</h2>
+        <input id="headline" type="text" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" placeholder="Hero headline HTML" />
+        <input id="videoUrl" type="url" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" placeholder="YouTube or MP4/WebM URL" />
+        <input id="videoBadge" type="text" class="w-full rounded-xl px-3 py-2 text-sm text-[#0B192C]" placeholder="Badge text" />
+        <button type="button" onclick="saveMeta()" class="px-4 py-2 rounded-xl bg-[#15803D] text-xs font-bold">Save &amp; Sync npoint</button>
+      </section>
+
+      <section class="bg-[#132742] p-5 rounded-2xl border border-white/10 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-amber-400">Featured Products (Link + Photo)</h2>
+        <form id="addProdForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <input id="pItem" required placeholder="Name" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pPrice" required type="number" step="0.01" placeholder="Price" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pUrl" required type="url" placeholder="Product link" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <input id="pImg" type="url" placeholder="Image URL" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <button class="rounded-lg bg-[#15803D] text-xs font-bold py-2">+ Add Product</button>
+        </form>
+        <div id="prodList" class="space-y-2"></div>
+      </section>
+
+      <section class="bg-[#132742] p-5 rounded-2xl border border-white/10 space-y-3">
+        <h2 class="font-serif text-lg font-bold text-amber-400">Team Stores (<span id="teamCount">20</span>)</h2>
+        <form id="addTeamForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input id="tName" required placeholder="Team name" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <select id="tSport" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]"><option>Basketball</option><option>Hockey</option><option>Baseball & Softball</option><option>Lacrosse</option><option>Schools & Camps</option></select>
+          <input id="tUrl" required type="url" placeholder="Team store URL" class="rounded-lg px-2.5 py-2 text-xs text-[#0B192C]" />
+          <button class="rounded-lg bg-[#15803D] text-xs font-bold py-2">+ Add Team</button>
+        </form>
+        <div id="teamList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let state;
+    const status = document.getElementById("status");
+    async function sync(msg){const r=await window.pushShopState(state);status.textContent=r.ok?msg:`Local saved (${r.reason})`;}
+
+    document.getElementById("authForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const h = await window.sha256Hex(document.getElementById("passInput").value);
+      if (h !== window.STUDIO_PASS_HASH) return alert("Invalid passcode");
+      state = await window.fetchShopState();
+      document.getElementById("authForm").classList.add("hidden");
+      document.getElementById("studio").classList.remove("hidden");
+      document.getElementById("headline").value = state.heroHeadline || "";
+      document.getElementById("videoUrl").value = state.videoUrl || "";
+      document.getElementById("videoBadge").value = state.videoBadge || "Shop Reel Showcase";
+      renderLists();
+    });
+
+    function saveMeta(){
+      state.heroHeadline = document.getElementById("headline").value;
+      state.videoUrl = document.getElementById("videoUrl").value.trim();
+      state.videoBadge = document.getElementById("videoBadge").value.trim() || "Shop Reel Showcase";
+      sync("Saved hero & video");
+    }
+
+    function renderLists(){
+      document.getElementById("teamCount").textContent = state.teams.length;
+      document.getElementById("prodList").innerHTML = state.featuredProducts.map((p,i)=>`
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/5 p-3 rounded-xl text-xs">
+          <input value="${p.item}" onchange="state.featuredProducts[${i}].item=this.value;sync('Updated')" class="sm:col-span-3 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <input value="${p.url||''}" onchange="state.featuredProducts[${i}].url=this.value;sync('Updated')" placeholder="Link URL" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <input value="${p.image||''}" onchange="state.featuredProducts[${i}].image=this.value;sync('Updated')" placeholder="Photo URL" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <button type="button" onclick="state.featuredProducts.splice(${i},1);renderLists();sync('Removed')" class="sm:col-span-1 bg-red-600 rounded font-bold">✕</button>
+        </div>`).join("");
+
+      document.getElementById("teamList").innerHTML = state.teams.map((t,i)=>`
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/5 p-2.5 rounded-xl text-xs">
+          <input value="${t.name}" onchange="state.teams[${i}].name=this.value;sync('Updated')" class="sm:col-span-4 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <input value="${t.sport}" onchange="state.teams[${i}].sport=this.value;sync('Updated')" class="sm:col-span-2 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <input value="${t.url||''}" onchange="state.teams[${i}].url=this.value;sync('Updated')" class="sm:col-span-5 rounded px-2 py-1.5 text-[#0B192C]"/>
+          <button type="button" onclick="state.teams.splice(${i},1);renderLists();sync('Removed')" class="sm:col-span-1 bg-red-600 rounded font-bold">✕</button>
+        </div>`).join("");
+    }
+
+    document.getElementById("addProdForm").addEventListener("submit",(e)=>{
+      e.preventDefault();
+      state.featuredProducts.push({id:"p-"+Date.now(),tag:"Shop Gear",team:"Wilmette Shop",desc:"In-stock at 605 Green Bay Rd.",size:"OSFA",sizeMode:"fixed",item:document.getElementById("pItem").value.trim(),price:Number(document.getElementById("pPrice").value)||0,url:document.getElementById("pUrl").value.trim(),image:document.getElementById("pImg").value.trim()});
+      e.target.reset(); renderLists(); sync("Added product");
+    });
+
+    document.getElementById("addTeamForm").addEventListener("submit",(e)=>{
+      e.preventDefault();
+      state.teams.push({id:"t-"+Date.now(),name:document.getElementById("tName").value.trim(),sport:document.getElementById("tSport").value,note:"North Shore team store",url:document.getElementById("tUrl").value.trim()});
+      e.target.reset(); renderLists(); sync("Added team");
+    });
+  </script>
+</body>
+</html>
