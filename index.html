@@ -235,7 +235,7 @@
   <aside id="dev-drawer" class="fixed inset-0 z-50 hidden bg-black/75 flex justify-end">
     <div class="bg-[#FAF9F6] text-[#0B192C] w-full max-w-3xl h-full overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="sticky top-0 bg-[#0B192C] text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-2 z-10">
-        <div><div class="font-serif text-lg font-bold text-amber-400">Dev Build Studio</div><div id="dev-sync-msg" class="text-[11px] text-emerald-300">Ready</div></div>
+        <div><div class="font-serif text-lg font-bold text-amber-400">Dev Build Studio</div><div id="dev-sync-msg" class="text-[11px] text-emerald-300">Ready • Sizes XS–XXL locked in</div></div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
           <button type="button" onclick="pullNpoint()" class="px-3 py-1.5 rounded-lg bg-white/15">↓ Pull JSON</button>
           <button type="button" onclick="pushNpoint()" class="px-3 py-1.5 rounded-lg bg-[#15803D]">↑ Publish JSON</button>
@@ -262,7 +262,7 @@
       </div>
 
       <div id="dev-panel-featured" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Featured Products (Photo Upload or URL)</div>
+        <div class="font-bold uppercase text-[#15803D]">Featured Products (Auto Sizes XS–XXL)</div>
         <form onsubmit="addDevProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="np-name" required placeholder="Product name" class="sm:col-span-4 rounded-lg border px-2.5 py-2" />
           <input id="np-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-2 rounded-lg border px-2.5 py-2" />
@@ -277,7 +277,7 @@
       </div>
 
       <div id="dev-panel-teams" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Custom Product Lists</div>
+        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Custom Product Lists (Auto Sizes XS–XXL)</div>
         <form onsubmit="addDevTeam(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="nt-name" required placeholder="Team name" class="sm:col-span-5 rounded-lg border px-2.5 py-2" />
           <select id="nt-sport" class="sm:col-span-4 rounded-lg border px-2.5 py-2"><option>Basketball</option><option>Hockey</option><option>Baseball & Softball</option><option>Lacrosse</option><option>Schools & Camps</option></select>
@@ -299,8 +299,9 @@
   <script>
     const PASSCODE = "wilmette1932";
     const TAX_RATE = 0.1025;
-    const STATE_KEY = "wilmette_onefile_state_v4";
-    const BAG_KEY = "wilmette_onefile_bag_v4";
+    const STANDARD_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+    const STATE_KEY = "wilmette_onefile_state_v5";
+    const BAG_KEY = "wilmette_onefile_bag_v5";
     const SPORTS = ["All Teams","Basketball","Hockey","Baseball & Softball","Lacrosse","Schools & Camps"];
 
     const mkTeam = (id, name, sport, note, products) => ({ id, name, sport, note, products });
@@ -309,22 +310,22 @@
       socials: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", sidelineswap: "https://sidelineswap.com/" },
       heroHeadline: 'The North Shore’s Sports Headquarters <span class="text-amber-500">Since 1932.</span>',
       featuredProducts: [
-        { id:"p1", tag:"Sideline Cap", team:"Shop Classics", item:"Coach's Rope Style Cap", desc:"Braided rope bill & heritage fit.", price:30, size:"OSFA", image:"" },
-        { id:"p2", tag:"Tigers Hockey", team:"Tigers Hockey", item:"Tigers Hockey Jersey", desc:"Rink-ready team jersey.", price:55, size:"AL", image:"" },
-        { id:"p3", tag:"Shop Basics", team:"Wilmette Shop", item:"Crew Neck T-Shirt", desc:"Everyday North Shore tee.", price:18, size:"AM", image:"" },
-        { id:"p4", tag:"Skate Bench", team:"Skate Department", item:"5-Sharpen Skate Punch Card", desc:"Multi-sharpen card with hollow notes.", price:45, size:"5-Pack", image:"" }
+        { id:"p1", tag:"Sideline Cap", team:"Shop Classics", item:"Coach's Rope Style Cap", desc:"Braided rope bill & heritage fit.", price:30, sizes:[...STANDARD_SIZES], image:"" },
+        { id:"p2", tag:"Tigers Hockey", team:"Tigers Hockey", item:"Tigers Hockey Jersey", desc:"Rink-ready team jersey.", price:55, sizes:[...STANDARD_SIZES], image:"" },
+        { id:"p3", tag:"Shop Basics", team:"Wilmette Shop", item:"Crew Neck T-Shirt", desc:"Everyday North Shore tee.", price:18, sizes:[...STANDARD_SIZES], image:"" },
+        { id:"p4", tag:"Skate Bench", team:"Skate Department", item:"5-Sharpen Skate Punch Card", desc:"Multi-sharpen card with hollow notes.", price:45, sizes:[...STANDARD_SIZES], image:"" }
       ],
       teams: [
         mkTeam("t1","Crusaders Basketball","Basketball","Court warm-ups & spirit wear",[
-          { id:"c1", item:"Crusaders Long Sleeve Warm-Up", price:28, sizes:["Youth YS","Youth YM","Youth YL","Adult M","Adult L","Adult XL"], image:"" },
-          { id:"c2", item:"Crusaders Youth Hoodie", price:45, sizes:["Youth YS","Youth YM","Youth YL"], image:"" },
-          { id:"c3", item:"Crusaders Basketball Shorts", price:26, sizes:["Youth YL","Adult M","Adult L","Adult XL"], image:"" }
+          { id:"c1", item:"Crusaders Long Sleeve Warm-Up", price:28, sizes:[...STANDARD_SIZES], image:"" },
+          { id:"c2", item:"Crusaders Youth Hoodie", price:45, sizes:[...STANDARD_SIZES], image:"" },
+          { id:"c3", item:"Crusaders Basketball Shorts", price:26, sizes:[...STANDARD_SIZES], image:"" }
         ]),
-        mkTeam("t2","New Trier Trevians Softball","Baseball & Softball","Diamond hoodies & dugout gear",[{ id:"s1", item:"Trevians Dugout Hoodie", price:42, sizes:["Youth YL","Adult M","Adult L"], image:"" }]),
-        mkTeam("t3","New Trier Hockey","Hockey","Rink apparel & fan gear",[{ id:"h1", item:"Trevians Rink Pullover", price:48, sizes:["Adult M","Adult L","Adult XL"], image:"" }]),
-        mkTeam("t4","NT Bulldogs Uniform Store","Schools & Camps","School athletics store",[{ id:"b1", item:"Bulldogs Game Tee", price:22, sizes:["Youth YM","Youth YL","Adult M"], image:"" }]),
-        mkTeam("t5","Tigers Hockey","Hockey","Ice layers & socks",[{ id:"ti1", item:"Tigers Practice Jersey", price:52, sizes:["Adult M","Adult L","Adult XL"], image:"" }]),
-        mkTeam("t6","KWBA Team Shop","Baseball & Softball","Kenilworth-Wilmette essentials",[{ id:"k1", item:"KWBA Cap", price:25, sizes:["OSFA"], image:"" }]),
+        mkTeam("t2","New Trier Trevians Softball","Baseball & Softball","Diamond hoodies & dugout gear",[{ id:"s1", item:"Trevians Dugout Hoodie", price:42, sizes:[...STANDARD_SIZES], image:"" }]),
+        mkTeam("t3","New Trier Hockey","Hockey","Rink apparel & fan gear",[{ id:"h1", item:"Trevians Rink Pullover", price:48, sizes:[...STANDARD_SIZES], image:"" }]),
+        mkTeam("t4","NT Bulldogs Uniform Store","Schools & Camps","School athletics store",[{ id:"b1", item:"Bulldogs Game Tee", price:22, sizes:[...STANDARD_SIZES], image:"" }]),
+        mkTeam("t5","Tigers Hockey","Hockey","Ice layers & socks",[{ id:"ti1", item:"Tigers Practice Jersey", price:52, sizes:[...STANDARD_SIZES], image:"" }]),
+        mkTeam("t6","KWBA Team Shop","Baseball & Softball","Kenilworth-Wilmette essentials",[{ id:"k1", item:"KWBA Cap", price:25, sizes:[...STANDARD_SIZES], image:"" }]),
         mkTeam("t7","Joseph Sears School","Schools & Camps","School spirit & PE gear",[]),
         mkTeam("t8","Grayhawks Hockey Club","Hockey","Travel hockey apparel",[]),
         mkTeam("t9","Watts HC","Hockey","Club training tops",[]),
@@ -355,23 +356,26 @@
     let activeDevTab = "links";
     let editingTeamId = state.teams[0]?.id || "t1";
 
+    function sizeOptionsHtml(selected = "M") {
+      return STANDARD_SIZES.map(s => `<option value="${s}" ${s === selected ? "selected" : ""}>${s}</option>`).join("");
+    }
+
+    function normalizeSizes(data) {
+      data.featuredProducts = (Array.isArray(data.featuredProducts) && data.featuredProducts.length ? data.featuredProducts : DEFAULT_STATE.featuredProducts)
+        .map(p => ({ ...p, sizes: [...STANDARD_SIZES] }));
+      data.teams = (Array.isArray(data.teams) && data.teams.length ? data.teams : DEFAULT_STATE.teams)
+        .map(t => ({ ...t, products: (Array.isArray(t.products) ? t.products : []).map(p => ({ ...p, sizes: [...STANDARD_SIZES] })) }));
+      return data;
+    }
+
     function loadLocalState() {
       try {
         const s = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
         if (!s) return structuredClone(DEFAULT_STATE);
-        const teams = (Array.isArray(s.teams) && s.teams.length ? s.teams : DEFAULT_STATE.teams).map(t => ({
-          ...t,
-          products: Array.isArray(t.products) ? t.products : []
-        }));
-        return {
-          ...DEFAULT_STATE, ...s,
-          socials: { ...DEFAULT_STATE.socials, ...(s.socials || {}) },
-          featuredProducts: Array.isArray(s.featuredProducts) && s.featuredProducts.length ? s.featuredProducts : DEFAULT_STATE.featuredProducts,
-          teams
-        };
+        return normalizeSizes({ ...DEFAULT_STATE, ...s, socials: { ...DEFAULT_STATE.socials, ...(s.socials || {}) } });
       } catch { return structuredClone(DEFAULT_STATE); }
     }
-    function saveLocal() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+    function saveLocal() { normalizeSizes(state); localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
 
     function updateClock() {
       const ch = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
@@ -399,6 +403,7 @@
             <div class="text-[11px] font-bold text-[#15803D] uppercase">${p.tag||"Shop Gear"}</div>
             <div class="font-bold text-sm">${p.item}</div>
             <p class="text-xs text-[#0B192C]/75">${p.desc||""}</p>
+            <select id="fp-size-${i}" class="w-full rounded-xl border bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold">${sizeOptionsHtml("M")}</select>
             <div class="flex items-center justify-between pt-2 border-t border-[#E5DFD0]">
               <span class="font-extrabold text-sm">$${Number(p.price).toFixed(2)}</span>
               <button type="button" onclick="addFeat(${i})" class="px-3 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
@@ -459,35 +464,36 @@
           <span class="text-xs font-bold text-[#15803D]">${prods.length} Team Products</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${prods.map((p,idx)=>{
-            const sizes = (Array.isArray(p.sizes)&&p.sizes.length)?p.sizes:["Youth YS","Youth YM","Youth YL","Adult M","Adult L","Adult XL"];
-            return `
-              <div class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between">
-                <div class="aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
-                  ${p.image?`<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Add photo in Dev Build</div>`}
-                </div>
-                <div class="p-4 space-y-2.5">
-                  <div class="flex justify-between items-start gap-2"><div class="font-bold text-sm">${p.item}</div><span class="font-extrabold text-sm text-[#15803D]">$${Number(p.price).toFixed(2)}</span></div>
-                  <select id="tp-size-${t.id}-${idx}" class="w-full rounded-xl border bg-[#FAF9F6] px-3 py-2 text-xs font-semibold">${sizes.map(s=>`<option>${s}</option>`).join("")}</select>
-                  <button type="button" onclick="addTeamProductBag('${t.id}',${idx})" class="w-full py-2 rounded-xl bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
-                </div>
-              </div>`;
-          }).join("")}
+          ${prods.map((p,idx)=>`
+            <div class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between">
+              <div class="aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
+                ${p.image?`<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Add photo in Dev Build</div>`}
+              </div>
+              <div class="p-4 space-y-2.5">
+                <div class="flex justify-between items-start gap-2"><div class="font-bold text-sm">${p.item}</div><span class="font-extrabold text-sm text-[#15803D]">$${Number(p.price).toFixed(2)}</span></div>
+                <select id="tp-size-${t.id}-${idx}" class="w-full rounded-xl border bg-[#FAF9F6] px-3 py-2 text-xs font-semibold">${sizeOptionsHtml("M")}</select>
+                <button type="button" onclick="addTeamProductBag('${t.id}',${idx})" class="w-full py-2 rounded-xl bg-[#15803D] text-white text-xs font-bold">+ Add to Bag</button>
+              </div>
+            </div>`).join("")}
         </div>`;
     }
 
     function toggleBag(open){ document.getElementById("bag-backdrop").classList.toggle("hidden",!open); document.getElementById("bag-drawer").classList.toggle("translate-x-full",!open); }
-    function addFeat(i){ const p=state.featuredProducts[i]; pushBag({id:p.id,team:p.team||"Wilmette Shop",item:p.item,size:p.size||"OSFA",price:Number(p.price)||0}); }
+    function addFeat(i){
+      const p=state.featuredProducts[i];
+      const size=document.getElementById(`fp-size-${i}`)?.value || "M";
+      pushBag({id:`${p.id}-${size}`,team:p.team||"Wilmette Shop",item:p.item,size,price:Number(p.price)||0});
+    }
     function addTeamProductBag(teamId,idx){
       const t=state.teams.find(x=>x.id===teamId); const p=t?.products?.[idx]; if(!t||!p) return;
-      const size=document.getElementById(`tp-size-${teamId}-${idx}`)?.value || "Adult M";
+      const size=document.getElementById(`tp-size-${teamId}-${idx}`)?.value || "M";
       pushBag({id:`${teamId}-${p.id||idx}-${size}`,team:t.name,item:p.item,size,price:Number(p.price)||0});
     }
     function pushBag(x){ const f=bag.find(e=>e.id===x.id); if(f)f.qty+=1; else bag.push({...x,qty:1}); localStorage.setItem(BAG_KEY,JSON.stringify(bag)); renderBag(); toggleBag(true); }
     function renderBag(){
       const sub=bag.reduce((s,x)=>s+x.price*x.qty,0), tax=sub*TAX_RATE;
       document.getElementById("bag-count").textContent=bag.reduce((s,x)=>s+x.qty,0);
-      document.getElementById("bag-items").innerHTML=bag.length?bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.team} • ${x.size} × ${x.qty}</div></div><div class="text-right font-bold">$${(x.price*x.qty).toFixed(2)}<button onclick="bag.splice(${i},1);localStorage.setItem(BAG_KEY,JSON.stringify(bag));renderBag()" class="block text-[11px] text-red-700 underline ml-auto mt-1">Remove</button></div></div>`).join(""):`<p class="text-xs text-[#0B192C]/60">Your order planner is empty.</p>`;
+      document.getElementById("bag-items").innerHTML=bag.length?bag.map((x,i)=>`<div class="p-3 rounded-xl bg-[#FAF9F6] border flex justify-between"><div><div class="font-bold">${x.item}</div><div class="text-xs">${x.team} • Size ${x.size} × ${x.qty}</div></div><div class="text-right font-bold">$${(x.price*x.qty).toFixed(2)}<button onclick="bag.splice(${i},1);localStorage.setItem(BAG_KEY,JSON.stringify(bag));renderBag()" class="block text-[11px] text-red-700 underline ml-auto mt-1">Remove</button></div></div>`).join(""):`<p class="text-xs text-[#0B192C]/60">Your order planner is empty.</p>`;
       document.getElementById("bag-sub").textContent=`$${sub.toFixed(2)}`; document.getElementById("bag-tax").textContent=`$${tax.toFixed(2)}`; document.getElementById("bag-total").textContent=`$${(sub+tax).toFixed(2)}`;
     }
     async function copyOrderList(){
@@ -560,18 +566,18 @@
             <input value="${activeTeam.name}" onchange="findEditTeam().name=this.value;saveLocal();renderAll()" class="flex-1 rounded border bg-white px-2.5 py-1.5 font-bold"/>
             <button type="button" onclick="deleteEditTeam()" class="px-2.5 py-1.5 rounded bg-red-600 text-white font-bold">Delete Team</button>
           </div>
-          <form onsubmit="addTeamProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2.5 rounded-xl border">
-            <input id="tpe-name" required placeholder="Item name (e.g. Hoodie)" class="sm:col-span-5 rounded border px-2 py-1.5"/>
-            <input id="tpe-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-2 rounded border px-2 py-1.5"/>
-            <input id="tpe-sizes" placeholder="Sizes (e.g. YS,YM,AM,AL)" class="sm:col-span-3 rounded border px-2 py-1.5"/>
-            <button class="sm:col-span-2 rounded bg-[#15803D] text-white font-bold py-1.5">+ Item</button>
+          <form onsubmit="addTeamProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2.5 rounded-xl border items-center">
+            <input id="tpe-name" required placeholder="Item name (e.g. Hoodie)" class="sm:col-span-6 rounded border px-2 py-1.5"/>
+            <input id="tpe-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-3 rounded border px-2 py-1.5"/>
+            <button class="sm:col-span-3 rounded bg-[#15803D] text-white font-bold py-1.5">+ Item</button>
+            <div class="sm:col-span-12 text-[10px] font-semibold text-[#0B192C]/65">Sizes auto-set to XS, S, M, L, XL, XXL</div>
           </form>
           <div class="space-y-2 max-h-72 overflow-y-auto">
             ${prods.map((p,idx)=>`
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2 rounded-xl border items-center">
-                <input value="${p.item}" onchange="findEditTeam().products[${idx}].item=this.value;saveLocal();renderAll()" class="sm:col-span-4 rounded border px-2 py-1 font-bold"/>
+                <input value="${p.item}" onchange="findEditTeam().products[${idx}].item=this.value;saveLocal();renderAll()" class="sm:col-span-5 rounded border px-2 py-1 font-bold"/>
                 <input type="number" step="0.01" value="${p.price}" onchange="findEditTeam().products[${idx}].price=Number(this.value)||0;saveLocal();renderAll()" class="sm:col-span-2 rounded border px-2 py-1"/>
-                <input value="${(p.sizes||[]).join(',')}" onchange="findEditTeam().products[${idx}].sizes=this.value.split(',').map(s=>s.trim()).filter(Boolean);saveLocal();renderAll()" placeholder="Sizes" class="sm:col-span-3 rounded border px-2 py-1"/>
+                <span class="sm:col-span-2 text-center text-[10px] font-bold text-[#15803D] bg-[#F0FDF4] rounded py-1 border border-[#15803D]/20">XS–XXL</span>
                 <label class="sm:col-span-2 px-2 py-1 rounded border bg-[#FAF9F6] text-center font-semibold cursor-pointer">Photo<input type="file" accept="image/*" class="hidden" onchange="readImageFile(this.files[0],u=>{findEditTeam().products[${idx}].image=u;saveLocal();renderAll()})"/></label>
                 <button type="button" onclick="findEditTeam().products.splice(${idx},1);saveLocal();renderAll()" class="sm:col-span-1 bg-red-600 text-white rounded font-bold py-1">✕</button>
               </div>`).join("") || `<p class="text-[#0B192C]/60">No items yet for ${activeTeam.name}.</p>`}
@@ -586,23 +592,21 @@
       const t = findEditTeam(); if(!t) return;
       const item = document.getElementById("tpe-name").value.trim();
       const price = Number(document.getElementById("tpe-price").value)||0;
-      const rawSizes = document.getElementById("tpe-sizes").value.trim();
-      const sizes = rawSizes ? rawSizes.split(",").map(s=>s.trim()).filter(Boolean) : ["Youth YS","Youth YM","Youth YL","Adult M","Adult L","Adult XL"];
-      t.products.push({ id:"tp"+Date.now(), item, price, sizes, image:"" });
+      t.products.push({ id:"tp"+Date.now(), item, price, sizes:[...STANDARD_SIZES], image:"" });
       e.target.reset(); saveLocal(); renderAll();
     }
     function addDevProduct(e){
       e.preventDefault();
       const name=document.getElementById("np-name").value.trim(), price=Number(document.getElementById("np-price").value)||0, urlImg=document.getElementById("np-img").value.trim(), file=document.getElementById("np-file").files[0];
-      const finish=(img)=>{ state.featuredProducts.push({id:"p"+Date.now(),tag:"Shop Gear",team:"Wilmette Shop",desc:"In-stock at 605 Green Bay Rd.",size:"OSFA",item:name,price,image:img}); e.target.reset(); saveLocal(); renderAll(); };
+      const finish=(img)=>{ state.featuredProducts.push({id:"p"+Date.now(),tag:"Shop Gear",team:"Wilmette Shop",desc:"In-stock at 605 Green Bay Rd.",sizes:[...STANDARD_SIZES],item:name,price,image:img}); e.target.reset(); saveLocal(); renderAll(); };
       if(file) readImageFile(file,finish); else finish(urlImg);
     }
     function addDevTeam(e){ e.preventDefault(); const nt={id:"t"+Date.now(),name:document.getElementById("nt-name").value.trim(),sport:document.getElementById("nt-sport").value,note:"North Shore team",products:[]}; state.teams.push(nt); editingTeamId=nt.id; e.target.reset(); saveLocal(); renderAll(); }
-    function applyRawJson(){ try{ state=JSON.parse(document.getElementById("d-json").value); saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Applied locally"; }catch(err){ alert(err.message); } }
+    function applyRawJson(){ try{ state=normalizeSizes(JSON.parse(document.getElementById("d-json").value)); saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Applied locally (sizes XS–XXL)"; }catch(err){ alert(err.message); } }
     async function pullNpoint(){
       if(!state.npointUrl)return;
       try{ const r=await fetch(state.npointUrl,{cache:"no-store"}); const d=await r.json();
-        if(d && Array.isArray(d.teams) && d.teams.length){ state={...state,...d,socials:{...state.socials,...(d.socials||{})}}; saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Pulled from npoint"; }
+        if(d && Array.isArray(d.teams) && d.teams.length){ state=normalizeSizes({...state,...d,socials:{...state.socials,...(d.socials||{})}}); saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Pulled from npoint"; }
         else document.getElementById("dev-sync-msg").textContent="npoint lacked teams; kept local 20";
       }catch(e){ document.getElementById("dev-sync-msg").textContent="Pull failed: "+e.message; }
     }
