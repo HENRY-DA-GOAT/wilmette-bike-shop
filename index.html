@@ -262,18 +262,18 @@
       </div>
 
       <div id="dev-panel-featured" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Featured Products (Paste Photo URL • Sizes XS–XXL)</div>
+        <div class="font-bold uppercase text-[#15803D]">Featured Products (Photo URL Only • Sizes XS–XXL)</div>
         <form onsubmit="addDevProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="np-name" required placeholder="Product name" class="sm:col-span-4 rounded-lg border px-2.5 py-2" />
           <input id="np-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-2 rounded-lg border px-2.5 py-2" />
-          <input id="np-img" type="url" placeholder="Paste photo URL (https://...)" class="sm:col-span-4 rounded-lg border px-2.5 py-2 font-mono" />
+          <input id="np-img" type="url" placeholder="Photo URL (https://...)" class="sm:col-span-4 rounded-lg border px-2.5 py-2 font-mono" />
           <button class="sm:col-span-2 rounded-lg bg-[#15803D] text-white font-bold py-2">+ Add</button>
         </form>
         <div id="d-products" class="space-y-2"></div>
       </div>
 
       <div id="dev-panel-teams" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Custom Product Lists (Paste Photo URL • Sizes XS–XXL)</div>
+        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Their Products (Photo URL Only • Sizes XS–XXL)</div>
         <form onsubmit="addDevTeam(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="nt-name" required placeholder="Team name" class="sm:col-span-5 rounded-lg border px-2.5 py-2" />
           <select id="nt-sport" class="sm:col-span-4 rounded-lg border px-2.5 py-2"><option>Basketball</option><option>Hockey</option><option>Baseball & Softball</option><option>Lacrosse</option><option>Schools & Camps</option></select>
