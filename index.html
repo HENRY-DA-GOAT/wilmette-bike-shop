@@ -235,9 +235,9 @@
   <aside id="dev-drawer" class="fixed inset-0 z-50 hidden bg-black/75 flex justify-end">
     <div class="bg-[#FAF9F6] text-[#0B192C] w-full max-w-3xl h-full overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="sticky top-0 bg-[#0B192C] text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-2 z-10">
-        <div><div class="font-serif text-lg font-bold text-amber-400">Dev Build Studio</div><div id="dev-sync-msg" class="text-[11px] text-emerald-300">Ready • Sizes XS–XXL locked in</div></div>
+        <div><div class="font-serif text-lg font-bold text-amber-400">Dev Build Studio</div><div id="dev-sync-msg" class="text-[11px] text-emerald-300">Auto-syncs on load • Sizes XS–XXL</div></div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <button type="button" onclick="pullNpoint()" class="px-3 py-1.5 rounded-lg bg-white/15">↓ Pull JSON</button>
+          <button type="button" onclick="pullNpoint(false)" class="px-3 py-1.5 rounded-lg bg-white/15">↓ Pull JSON</button>
           <button type="button" onclick="pushNpoint()" class="px-3 py-1.5 rounded-lg bg-[#15803D]">↑ Publish JSON</button>
           <button type="button" onclick="closeDevDrawer()" class="px-3 py-1.5 rounded-lg bg-[#D97706] text-[#0B192C]">Close</button>
         </div>
@@ -262,22 +262,18 @@
       </div>
 
       <div id="dev-panel-featured" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Featured Products (Auto Sizes XS–XXL)</div>
+        <div class="font-bold uppercase text-[#15803D]">Featured Products (Paste Photo URL • Sizes XS–XXL)</div>
         <form onsubmit="addDevProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="np-name" required placeholder="Product name" class="sm:col-span-4 rounded-lg border px-2.5 py-2" />
           <input id="np-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-2 rounded-lg border px-2.5 py-2" />
-          <input id="np-img" placeholder="Photo URL (optional)" class="sm:col-span-4 rounded-lg border px-2.5 py-2 font-mono" />
+          <input id="np-img" type="url" placeholder="Paste photo URL (https://...)" class="sm:col-span-4 rounded-lg border px-2.5 py-2 font-mono" />
           <button class="sm:col-span-2 rounded-lg bg-[#15803D] text-white font-bold py-2">+ Add</button>
-          <label class="sm:col-span-12 flex items-center gap-2 text-[11px] text-[#0B192C]/75">
-            <span>Or upload picture:</span>
-            <input id="np-file" type="file" accept="image/*" class="text-[11px]" />
-          </label>
         </form>
         <div id="d-products" class="space-y-2"></div>
       </div>
 
       <div id="dev-panel-teams" class="dev-panel hidden bg-white rounded-2xl p-4 border space-y-3 text-xs">
-        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Custom Product Lists (Auto Sizes XS–XXL)</div>
+        <div class="font-bold uppercase text-[#15803D]">Teams &amp; Custom Product Lists (Paste Photo URL • Sizes XS–XXL)</div>
         <form onsubmit="addDevTeam(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="nt-name" required placeholder="Team name" class="sm:col-span-5 rounded-lg border px-2.5 py-2" />
           <select id="nt-sport" class="sm:col-span-4 rounded-lg border px-2.5 py-2"><option>Basketball</option><option>Hockey</option><option>Baseball & Softball</option><option>Lacrosse</option><option>Schools & Camps</option></select>
@@ -360,6 +356,10 @@
       return STANDARD_SIZES.map(s => `<option value="${s}" ${s === selected ? "selected" : ""}>${s}</option>`).join("");
     }
 
+    function escAttr(v) {
+      return String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
     function normalizeSizes(data) {
       data.featuredProducts = (Array.isArray(data.featuredProducts) && data.featuredProducts.length ? data.featuredProducts : DEFAULT_STATE.featuredProducts)
         .map(p => ({ ...p, sizes: [...STANDARD_SIZES] }));
@@ -397,7 +397,7 @@
       document.getElementById("featured-grid").innerHTML = state.featuredProducts.map((p,i)=>`
         <article class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between shadow-sm">
           <div class="aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
-            ${p.image?`<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Upload photo in Dev Build</div>`}
+            ${p.image?`<img src="${escAttr(p.image)}" alt="${escAttr(p.item)}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Paste photo URL in Dev Build</div>`}
           </div>
           <div class="p-4 space-y-2">
             <div class="text-[11px] font-bold text-[#15803D] uppercase">${p.tag||"Shop Gear"}</div>
@@ -455,7 +455,7 @@
         card.innerHTML = `
           <div class="flex justify-between items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-[#0B192C] text-amber-400 text-xs font-bold">${t.sport}</span><span class="text-xs font-semibold text-[#0B192C]/60">0 items added</span></div>
           <h3 class="font-serif text-2xl font-bold">${t.name}</h3>
-          <p class="text-sm text-[#0B192C]/80">No products added to this team yet. Open <strong>Dev Build → Teams &amp; Their Products</strong> to add items and photos for ${t.name}.</p>`;
+          <p class="text-sm text-[#0B192C]/80">No products added to this team yet. Open <strong>Dev Build → Teams &amp; Their Products</strong> to add items and photo URLs for ${t.name}.</p>`;
         return;
       }
       card.innerHTML = `
@@ -467,7 +467,7 @@
           ${prods.map((p,idx)=>`
             <div class="bg-white rounded-2xl border border-[#E5DFD0] overflow-hidden flex flex-col justify-between">
               <div class="aspect-[4/3] bg-[#FAF9F6] overflow-hidden">
-                ${p.image?`<img src="${p.image}" alt="${p.item}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Add photo in Dev Build</div>`}
+                ${p.image?`<img src="${escAttr(p.image)}" alt="${escAttr(p.item)}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center text-xs text-[#0B192C]/60 font-semibold">Paste photo URL in Dev Build</div>`}
               </div>
               <div class="p-4 space-y-2.5">
                 <div class="flex justify-between items-start gap-2"><div class="font-bold text-sm">${p.item}</div><span class="font-extrabold text-sm text-[#15803D]">$${Number(p.price).toFixed(2)}</span></div>
@@ -503,13 +503,6 @@
       catch{ document.getElementById("bag-copy-msg").textContent="Copy blocked by browser."; }
     }
 
-    function readImageFile(file, cb){
-      if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => cb(String(reader.result || ""));
-      reader.readAsDataURL(file);
-    }
-
     function switchDevTab(tab){
       activeDevTab = tab;
       document.querySelectorAll(".dev-panel").forEach(el=>el.classList.toggle("hidden", el.id !== `dev-panel-${tab}`));
@@ -543,10 +536,9 @@
       document.getElementById("d-team-count").textContent=state.teams.length;
       document.getElementById("d-products").innerHTML=state.featuredProducts.map((p,i)=>`
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-[#FAF9F6] p-2.5 rounded-xl border items-center">
-          <input value="${p.item}" onchange="state.featuredProducts[${i}].item=this.value;saveLocal();renderAll()" class="sm:col-span-4 rounded border px-2 py-1 font-bold"/>
+          <input value="${escAttr(p.item)}" onchange="state.featuredProducts[${i}].item=this.value;saveLocal();renderAll()" class="sm:col-span-4 rounded border px-2 py-1 font-bold"/>
           <input type="number" step="0.01" value="${p.price}" onchange="state.featuredProducts[${i}].price=Number(this.value)||0;saveLocal();renderAll()" class="sm:col-span-2 rounded border px-2 py-1"/>
-          <input value="${p.image||''}" onchange="state.featuredProducts[${i}].image=this.value;saveLocal();renderAll()" placeholder="Photo URL" class="sm:col-span-3 rounded border px-2 py-1 font-mono"/>
-          <label class="sm:col-span-2 px-2 py-1 rounded border bg-white text-center font-semibold cursor-pointer">Photo<input type="file" accept="image/*" class="hidden" onchange="readImageFile(this.files[0],u=>{state.featuredProducts[${i}].image=u;saveLocal();renderAll()})"/></label>
+          <input type="url" value="${escAttr(p.image||'')}" onchange="state.featuredProducts[${i}].image=this.value.trim();saveLocal();renderAll()" placeholder="Paste photo URL (https://...)" class="sm:col-span-5 rounded border px-2 py-1 font-mono"/>
           <button type="button" onclick="state.featuredProducts.splice(${i},1);saveLocal();renderAll()" class="sm:col-span-1 bg-red-600 text-white rounded font-bold py-1">✕</button>
         </div>`).join("");
 
@@ -563,22 +555,22 @@
         const prods = activeTeam.products || [];
         document.getElementById("d-team-editor").innerHTML = `
           <div class="flex justify-between items-center gap-2">
-            <input value="${activeTeam.name}" onchange="findEditTeam().name=this.value;saveLocal();renderAll()" class="flex-1 rounded border bg-white px-2.5 py-1.5 font-bold"/>
+            <input value="${escAttr(activeTeam.name)}" onchange="findEditTeam().name=this.value;saveLocal();renderAll()" class="flex-1 rounded border bg-white px-2.5 py-1.5 font-bold"/>
             <button type="button" onclick="deleteEditTeam()" class="px-2.5 py-1.5 rounded bg-red-600 text-white font-bold">Delete Team</button>
           </div>
           <form onsubmit="addTeamProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2.5 rounded-xl border items-center">
-            <input id="tpe-name" required placeholder="Item name (e.g. Hoodie)" class="sm:col-span-6 rounded border px-2 py-1.5"/>
-            <input id="tpe-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-3 rounded border px-2 py-1.5"/>
-            <button class="sm:col-span-3 rounded bg-[#15803D] text-white font-bold py-1.5">+ Item</button>
+            <input id="tpe-name" required placeholder="Item name (e.g. Hoodie)" class="sm:col-span-4 rounded border px-2 py-1.5"/>
+            <input id="tpe-price" required type="number" step="0.01" placeholder="Price" class="sm:col-span-2 rounded border px-2 py-1.5"/>
+            <input id="tpe-img" type="url" placeholder="Paste photo URL (https://...)" class="sm:col-span-4 rounded border px-2 py-1.5 font-mono"/>
+            <button class="sm:col-span-2 rounded bg-[#15803D] text-white font-bold py-1.5">+ Item</button>
             <div class="sm:col-span-12 text-[10px] font-semibold text-[#0B192C]/65">Sizes auto-set to XS, S, M, L, XL, XXL</div>
           </form>
           <div class="space-y-2 max-h-72 overflow-y-auto">
             ${prods.map((p,idx)=>`
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2 rounded-xl border items-center">
-                <input value="${p.item}" onchange="findEditTeam().products[${idx}].item=this.value;saveLocal();renderAll()" class="sm:col-span-5 rounded border px-2 py-1 font-bold"/>
+                <input value="${escAttr(p.item)}" onchange="findEditTeam().products[${idx}].item=this.value;saveLocal();renderAll()" class="sm:col-span-4 rounded border px-2 py-1 font-bold"/>
                 <input type="number" step="0.01" value="${p.price}" onchange="findEditTeam().products[${idx}].price=Number(this.value)||0;saveLocal();renderAll()" class="sm:col-span-2 rounded border px-2 py-1"/>
-                <span class="sm:col-span-2 text-center text-[10px] font-bold text-[#15803D] bg-[#F0FDF4] rounded py-1 border border-[#15803D]/20">XS–XXL</span>
-                <label class="sm:col-span-2 px-2 py-1 rounded border bg-[#FAF9F6] text-center font-semibold cursor-pointer">Photo<input type="file" accept="image/*" class="hidden" onchange="readImageFile(this.files[0],u=>{findEditTeam().products[${idx}].image=u;saveLocal();renderAll()})"/></label>
+                <input type="url" value="${escAttr(p.image||'')}" onchange="findEditTeam().products[${idx}].image=this.value.trim();saveLocal();renderAll()" placeholder="Paste photo URL" class="sm:col-span-5 rounded border px-2 py-1 font-mono"/>
                 <button type="button" onclick="findEditTeam().products.splice(${idx},1);saveLocal();renderAll()" class="sm:col-span-1 bg-red-600 text-white rounded font-bold py-1">✕</button>
               </div>`).join("") || `<p class="text-[#0B192C]/60">No items yet for ${activeTeam.name}.</p>`}
           </div>`;
@@ -592,38 +584,59 @@
       const t = findEditTeam(); if(!t) return;
       const item = document.getElementById("tpe-name").value.trim();
       const price = Number(document.getElementById("tpe-price").value)||0;
-      t.products.push({ id:"tp"+Date.now(), item, price, sizes:[...STANDARD_SIZES], image:"" });
+      const image = document.getElementById("tpe-img").value.trim();
+      t.products.push({ id:"tp"+Date.now(), item, price, sizes:[...STANDARD_SIZES], image });
       e.target.reset(); saveLocal(); renderAll();
     }
     function addDevProduct(e){
       e.preventDefault();
-      const name=document.getElementById("np-name").value.trim(), price=Number(document.getElementById("np-price").value)||0, urlImg=document.getElementById("np-img").value.trim(), file=document.getElementById("np-file").files[0];
-      const finish=(img)=>{ state.featuredProducts.push({id:"p"+Date.now(),tag:"Shop Gear",team:"Wilmette Shop",desc:"In-stock at 605 Green Bay Rd.",sizes:[...STANDARD_SIZES],item:name,price,image:img}); e.target.reset(); saveLocal(); renderAll(); };
-      if(file) readImageFile(file,finish); else finish(urlImg);
+      const name=document.getElementById("np-name").value.trim();
+      const price=Number(document.getElementById("np-price").value)||0;
+      const image=document.getElementById("np-img").value.trim();
+      state.featuredProducts.push({id:"p"+Date.now(),tag:"Shop Gear",team:"Wilmette Shop",desc:"In-stock at 605 Green Bay Rd.",sizes:[...STANDARD_SIZES],item:name,price,image});
+      e.target.reset(); saveLocal(); renderAll();
     }
     function addDevTeam(e){ e.preventDefault(); const nt={id:"t"+Date.now(),name:document.getElementById("nt-name").value.trim(),sport:document.getElementById("nt-sport").value,note:"North Shore team",products:[]}; state.teams.push(nt); editingTeamId=nt.id; e.target.reset(); saveLocal(); renderAll(); }
     function applyRawJson(){ try{ state=normalizeSizes(JSON.parse(document.getElementById("d-json").value)); saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Applied locally (sizes XS–XXL)"; }catch(err){ alert(err.message); } }
-    async function pullNpoint(){
-      if(!state.npointUrl)return;
-      try{ const r=await fetch(state.npointUrl,{cache:"no-store"}); const d=await r.json();
-        if(d && Array.isArray(d.teams) && d.teams.length){ state=normalizeSizes({...state,...d,socials:{...state.socials,...(d.socials||{})}}); saveLocal(); renderAll(); document.getElementById("dev-sync-msg").textContent="Pulled from npoint"; }
-        else document.getElementById("dev-sync-msg").textContent="npoint lacked teams; kept local 20";
-      }catch(e){ document.getElementById("dev-sync-msg").textContent="Pull failed: "+e.message; }
-    }
-    async function pushNpoint(){
-      saveLocal(); if(!state.npointUrl)return;
+
+    async function pullNpoint(silent = false){
+      if(!state.npointUrl) return;
       try{
-        let r=await fetch(state.npointUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
-        if(r.status===405) r=await fetch(state.npointUrl,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
+        const r = await fetch(state.npointUrl, { cache: "no-store" });
+        if(!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        if(d && Array.isArray(d.teams) && d.teams.length){
+          state = normalizeSizes({ ...state, ...d, socials: { ...state.socials, ...(d.socials || {}) } });
+          saveLocal();
+          renderAll();
+          const msg = document.getElementById("dev-sync-msg");
+          if(msg) msg.textContent = "Synced from npoint";
+        } else if(!silent){
+          document.getElementById("dev-sync-msg").textContent = "npoint lacked teams; kept local 20";
+        }
+      }catch(e){
+        if(!silent) document.getElementById("dev-sync-msg").textContent = "Pull failed: " + e.message;
+      }
+    }
+
+    async function pushNpoint(){
+      saveLocal(); if(!state.npointUrl) return;
+      try{
+        let r = await fetch(state.npointUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
+        if(r.status===405) r = await fetch(state.npointUrl,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
         document.getElementById("dev-sync-msg").textContent = r.ok ? "Published to npoint" : `HTTP ${r.status}`;
-      }catch(e){ document.getElementById("dev-sync-msg").textContent="Push failed: "+e.message; }
+      }catch(e){ document.getElementById("dev-sync-msg").textContent = "Push failed: " + e.message; }
     }
 
     const sl = document.getElementById("height-slider");
     function upBike(){ const h=+sl.value,w=h<=41?'12"':h<=48?'16"':h<=55?'20"':'24"'; document.getElementById("height-readout").textContent=`${Math.floor(h/12)}'${h%12}" (${h} in)`; document.getElementById("wheel-badge").textContent=w; document.getElementById("wheel-desc").textContent=h<=41?"Balance / First Pedal (Ages 2–4)":h<=48?"Coaster / Hand-Brake Transition (Ages 4–6)":h<=55?"Neighborhood & Trail Bike (Ages 6–9)":"Junior Multi-Speed Bike (Ages 8–12)"; }
     sl.addEventListener("input", upBike);
 
-    updateClock(); setInterval(updateClock, 30000); upBike(); renderAll();
+    updateClock();
+    setInterval(updateClock, 30000);
+    upBike();
+    renderAll();
+    pullNpoint(true);
   </script>
 </body>
 </html>
